@@ -1,6 +1,6 @@
-@font-face{font-family:CairoX;src:url(fonts/cairo.ttf) format('truetype');font-weight:300 800;font-display:swap}
-@font-face{font-family:AmiriX;src:url(fonts/amiri.ttf) format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:QuranX;src:url(fonts/amiriquran.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:CairoX;src:url(cairo.ttf) format('truetype');font-weight:300 800;font-display:swap}
+@font-face{font-family:AmiriX;src:url(amiri.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:QuranX;src:url(amiriquran.ttf) format('truetype');font-weight:400;font-display:swap}
 
 :root{
   --emerald:#0B3B2E; --emerald-2:#13513E; --emerald-3:#1E6B52;
@@ -277,3 +277,14 @@ svg{width:18px;height:18px;flex:0 0 auto}
 .tasbih-wrap{padding-top:2px}
 .tasbih{width:min(66vw,250px)}
 .tapbtn{width:min(66vw,250px)}
+
+.dod .src{overflow-wrap:anywhere;word-break:break-word}
+.dod .ft{gap:10px}
+.dhikr .src{overflow-wrap:anywhere}
+
+/* long text: wrap instead of clipping */
+.dod .src{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere;word-break:break-word;line-height:1.6}
+.dhikr .src{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
+.row .tx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.row .tx span{white-space:normal;overflow-wrap:anywhere}
+.counter .of,.counter .hint{overflow-wrap:anywhere}
