@@ -10,12 +10,14 @@ A.ROUTES.rem = function(){
   }).join('');
   var perm=('Notification' in window)?Notification.permission:'unsupported';
   var status= perm==='granted' ? 'الإشعارات مفعّلة على هذا الجهاز.' : (perm==='denied'?'الإشعارات مرفوضة من إعدادات المتصفح.':'لم يتم تفعيل الإشعارات بعد.');
+  var how = A.canSchedule()
+    ? 'جهازك بيدعم جدولة الإشعار: التذكير هييجي في معاده حتى لو التطبيق مقفول (بشرط يكون التطبيق متثبّت والإشعارات مفعّلة).'
+    : 'التذكير بييجي والتطبيق مفتوح أو في الخلفية. لو التطبيق مقفول تمامًا، مفيش إشعار في الميعاد: أول ما تفتح التطبيق في نفس اليوم، التذكير بيظهر مرة واحدة فوق في الرئيسية.';
   return {top:A.topPage('التذكيرات','مواعيد الصباح والمساء والنوم'), html:
     '<div class="list" style="margin-top:6px">'+rows+'</div>'+
     '<div class="wrap" style="margin-top:14px;display:flex;gap:10px"><button class="btn" style="flex:1;justify-content:center" data-act="rem-add">'+ico('plus')+' إضافة تذكير</button>'+
     (perm==='granted'?'':'<button class="btn ghost" style="flex:1;justify-content:center" data-act="notif">تفعيل الإشعارات</button>')+'</div>'+
-    '<div class="wrap"><div class="card" style="padding:12px 14px;margin-top:14px"><div style="font-size:.72em;color:var(--muted);line-height:1.9">'+status+'<br>'+
-    'التذكير يظهر كإشعار من التطبيق وهو مفتوح أو في الخلفية، ويُحسب مرة واحدة في اليوم. لو قفلت التطبيق تمامًا، هيظهر التذكير أول ما تفتحه بعد وقته.</div></div></div>'+
+    '<div class="wrap"><div class="card" style="padding:12px 14px;margin-top:14px"><div style="font-size:.72em;color:var(--muted);line-height:1.9">'+status+'<br>'+how+'</div></div></div>'+
     '<div class="footnote">التذكيرات تُحفظ على جهازك ولا تحتاج إنترنت.</div>'
   };
 };
@@ -62,7 +64,7 @@ A.ROUTES.set = function(){
       '<div class="setrow" style="display:block"><div class="tx"><b>حجم الخط</b><span>حجم نصوص الأذكار والواجهة</span></div>'+
         '<div class="seg" style="margin-top:10px">'+sc+'</div></div>'+
       '<div class="setrow"><div class="tx"><b>الاهتزاز</b><span>اهتزاز خفيف مع العدّ</span></div><button class="sw '+(S.vib?'on':'')+'" data-act="vib"><i></i></button></div>'+
-      '<div class="setrow"><div class="tx"><b>الإشعارات</b><span>تنبيه بمواعيد الأذكار</span></div><button class="sw '+(S.notif?'on':'')+'" data-act="notif"><i></i></button></div>'+
+      '<div class="setrow"><div class="tx"><b>الإشعارات</b><span>تنبيه بمواعيد الأذكار (شوف تفاصيل التذكيرات)</span></div><button class="sw '+(S.notif?'on':'')+'" data-act="notif"><i></i></button></div>'+
       '<div class="setrow"><div class="tx"><b>تثبيت التطبيق</b><span>أضفه إلى شاشتك الرئيسية</span></div><button class="btn" data-act="install">تثبيت</button></div>'+
       '<div class="setrow"><div class="tx"><b>حذف بياناتي</b><span>المفضلة والعدادات والتذكيرات</span></div><button class="btn ghost" data-act="reset">حذف</button></div>'+
     '</div>'+
@@ -98,17 +100,41 @@ A.notify = function(title,body){
     return true;
   }catch(e){ return false; }
 };
-A.tickReminders = function(){
-  if(!('Notification' in window)||Notification.permission!=='granted') return;
+A.dueRem = function(){
   var now=new Date(), hm=now.getHours()*60+now.getMinutes(), day=A.tk();
-  A.S.rem.forEach(function(r){
-    if(!r.on) return;
+  for(var i=0;i<A.S.rem.length;i++){
+    var r=A.S.rem[i]; if(!r.on) continue;
     var p=r.t.split(':'), mins=(+p[0])*60+(+p[1]);
-    if(hm>=mins && hm-mins<=180 && A.S.fired[r.id]!==day){
-      A.S.fired[r.id]=day; A.save();
-      A.notify(r.title,'حان وقت '+r.title+' — حصن المسلم');
-    }
-  });
+    if(hm>=mins && A.S.fired[r.id]!==day) return r;
+  }
+  return null;
+};
+A.markRem = function(id){ A.S.fired[id]=A.tk(); A.save(); };
+A.tickReminders = function(){
+  var r=A.dueRem();
+  if(!r) return;
+  if('Notification' in window && Notification.permission==='granted'){
+    if(A.notify(r.title,'حان وقت '+r.title+' — حصن المسلم')) A.markRem(r.id);
+  }
+};
+A.canSchedule = function(){ return (typeof TimestampTrigger!=='undefined'); };
+A.scheduleAll = function(){
+  try{
+    if(!A.canSchedule()) return false;
+    if(!('Notification' in window)||Notification.permission!=='granted') return false;
+    navigator.serviceWorker.ready.then(function(reg){
+      A.S.rem.forEach(function(r){
+        if(!r.on) return;
+        var now=new Date(), p=r.t.split(':');
+        var t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+p[0],+p[1],0,0);
+        if(t.getTime()<=now.getTime()) t=new Date(t.getTime()+86400000);
+        try{
+          reg.showNotification(r.title,{body:'حان وقت '+r.title,tag:'hisn-sched-'+r.id,icon:'icon-192.png',badge:'icon-192.png',dir:'rtl',lang:'ar',showTrigger:new TimestampTrigger(t.getTime())});
+        }catch(e){}
+      });
+    });
+    return true;
+  }catch(e){ return false; }
 };
 
 /* ---------- events ---------- */
@@ -158,7 +184,8 @@ document.addEventListener('click',function(e){
   if(act==='reset'){ A.sheet('<h3>حذف كل بياناتي؟</h3><p style="font-size:.8em;color:var(--muted);line-height:1.9">هيمسح المفضلة والعدادات والتذكيرات والإحصائيات من هذا الجهاز. مفيش رجوع بعد الحذف.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1;justify-content:center" data-act="sheet-close">إلغاء</button><button class="btn" style="flex:1;justify-content:center;background:#8a2f2f" data-act="reset-confirm">احذف</button></div>'); return; }
   if(act==='reset-confirm'){ try{ localStorage.removeItem('hisn.v1'); }catch(e){} location.reload(); return; }
   if(act==='sheet-close'){ A.closeSheet(); return; }
-  if(act==='rem-toggle'){ S.rem.forEach(function(r){ if(r.id===id) r.on=!r.on; }); A.save(); A.render(); return; }
+  if(act==='rem-ack'){ A.markRem(id); A.render(); A.toast('تمام، اتأجل لبكرة'); return; }
+  if(act==='rem-toggle'){ S.rem.forEach(function(r){ if(r.id===id) r.on=!r.on; }); A.save(); A.render(); A.scheduleAll(); return; }
   if(act==='rem-del'){ S.rem=S.rem.filter(function(r){ return r.id!==id; }); A.save(); A.render(); A.toast('حُذف التذكير'); return; }
   if(act==='rem-add'){
     A.sheet('<h3>تذكير جديد</h3><label style="font-size:.76em;color:var(--muted)">الاسم</label><input id="rtitle" type="text" placeholder="مثال: ورد الاستغفار" style="width:100%;margin:6px 0 14px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--paper-2);font:inherit;color:var(--ink)">'+
@@ -171,7 +198,7 @@ document.addEventListener('click',function(e){
     var name=(tt&&tt.value||'').trim()||'تذكير بالذكر';
     var time=(tm&&tm.value)||'20:00';
     S.rem.push({id:'r'+Date.now(),t:time,title:name,c:27,on:true});
-    A.save(); A.closeSheet(); A.render(); A.toast('أُضيف التذكير');
+    A.save(); A.closeSheet(); A.render(); A.scheduleAll(); A.toast('أُضيف التذكير');
     if('Notification' in window && Notification.permission==='default') A.askNotif();
     return;
   }
@@ -239,7 +266,7 @@ A.tasTap = function(){
 A.askNotif = function(){
   if(!('Notification' in window)){ A.toast('جهازك لا يدعم الإشعارات'); return; }
   Notification.requestPermission().then(function(p){
-    A.S.notif=(p==='granted'); A.save();
+    A.S.notif=(p==='granted'); A.save(); if(p==='granted') A.scheduleAll();
     A.toast(p==='granted'?'تم تفعيل الإشعارات':'لم يتم تفعيل الإشعارات');
     A.render();
   });
@@ -309,6 +336,7 @@ A.init = function(){
   A.render();
   setInterval(A.tickReminders, 45000);
   setTimeout(A.tickReminders, 2500);
+  A.scheduleAll();
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) A.tickReminders(); });
 };
 A.init();
