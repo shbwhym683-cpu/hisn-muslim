@@ -1,5 +1,5 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v14';
+var CACHE = 'hisn-v15';
 var ASSETS = [
   './',
   'index.html',
@@ -13,7 +13,9 @@ var ASSETS = [
   'audio-items.js',
   'more.js',
   'install.js',
+  'update.js',
   'data.js',
+  'split.js',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
@@ -31,8 +33,13 @@ self.addEventListener('install', function(e){
         /* cache:'reload' عشان التحديث مايجيبش نسخة قديمة من كاش المتصفح */
         return c.add(new Request(u,{cache:'reload'})).catch(function(){ /* missing optional asset */ });
       }));
-    }).then(function(){ return self.skipWaiting(); })
+    })
   );
+});
+
+/* التحديث بيدوي: الشريط في update.js بيبعت الرسالة دي لما المستخدم يضغط «تحديث» */
+self.addEventListener('message', function(e){
+  if(e.data && e.data.type === 'SKIP_WAITING'){ self.skipWaiting(); }
 });
 
 self.addEventListener('activate', function(e){
