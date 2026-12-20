@@ -375,7 +375,9 @@ body.mini-on #toast{bottom:calc(var(--nav-h) + 82px + var(--safe-b))}
 
 /* ---------- أدوات الذكر: شبكة ٣ أعمدة، أيقونة فوق النص، ومنع السكرول الأفقي ---------- */
 /* مفيش overflow مخفي على html/body: بيكسر السحب الرأسي على كروم أندرويد.
-   الحماية من العرض بتيجي من min-width:0 و overflow-wrap تحت. */
+   الحماية من العرض بتيجي من min-width:0 و overflow-wrap تحت.
+   ومنع إعادة التحميل بالسحب من فوق: overscroll-behavior على عنصر السكرول نفسه (html). */
+html{overscroll-behavior-y:none}
 .wrap,.dhikr,.card{max-width:100%}
 .dhikr .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tool{flex-direction:column;gap:4px;min-width:0;padding:10px 6px;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere}
