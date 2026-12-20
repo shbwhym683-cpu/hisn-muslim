@@ -281,3 +281,10 @@ svg{width:18px;height:18px;flex:0 0 auto}
 .dod .src{overflow-wrap:anywhere;word-break:break-word}
 .dod .ft{gap:10px}
 .dhikr .src{overflow-wrap:anywhere}
+
+/* long text: wrap instead of clipping */
+.dod .src{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere;word-break:break-word;line-height:1.6}
+.dhikr .src{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
+.row .tx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.row .tx span{white-space:normal;overflow-wrap:anywhere}
+.counter .of,.counter .hint{overflow-wrap:anywhere}
