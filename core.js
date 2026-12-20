@@ -53,10 +53,12 @@ var ico = A.ico;
 var KEY='hisn.v1';
 var DEF={fav:[],done:{},cnt:{},theme:'day',scale:1,vib:true,notif:false,
  rem:[{id:'r1',t:'06:30',title:'أذكار الصباح',c:27,on:true},
-      {id:'r2',t:'17:30',title:'أذكار المساء',c:27,on:true},
+      {id:'r2',t:'17:30',title:'أذكار المساء',c:133,on:true},
       {id:'r3',t:'22:30',title:'أذكار النوم',c:28,on:true}],
  stats:{},last:null,tas:{total:0,day:{},target:33,dh:0},fired:{},audio:{dl:{},rec:'dur',rep:'off',seq:true}};
 A.S = (function(){ try{ var raw=localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); for(var k in DEF){ if(!(k in o)) o[k]=DEF[k]; } return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); })();
+/* ترحيل: تذكير المساء القديم كان مربوط بباب ٢٧ قبل ما البابين يتفصلوا */
+try{ (A.S.rem||[]).forEach(function(r){ if(r && r.c===27 && /مساء/.test(r.title||'')) r.c=133; }); }catch(e){}
 A.SAVE_OK = true;
 A.save = function(){ try{ localStorage.setItem(KEY,JSON.stringify(A.S)); }catch(e){ A.SAVE_OK=false; } };
 
