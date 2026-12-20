@@ -28,7 +28,6 @@ body{
   font-family:CairoX,system-ui,-apple-system,"Segoe UI",sans-serif;
   background:var(--ivory); color:var(--ink);
   font-size:calc(16px*var(--fs)); line-height:1.6;
-  overscroll-behavior-y:none;
 }
 body.night-bg{background:var(--ivory)}
 #app{max-width:520px;margin:0 auto;min-height:100dvh;position:relative;background:var(--ivory);padding-bottom:calc(var(--nav-h) + var(--safe-b) + 10px)}
@@ -376,8 +375,7 @@ body.mini-on #toast{bottom:calc(var(--nav-h) + 82px + var(--safe-b))}
 /* ---------- أدوات الذكر: شبكة ٣ أعمدة، أيقونة فوق النص، ومنع السكرول الأفقي ---------- */
 /* مفيش overflow مخفي على html/body: بيكسر السحب الرأسي على كروم أندرويد.
    الحماية من العرض بتيجي من min-width:0 و overflow-wrap تحت.
-   ومنع إعادة التحميل بالسحب من فوق: overscroll-behavior على عنصر السكرول نفسه (html). */
-html{overscroll-behavior-y:none}
+   وسحب إعادة التحميل من فوق مرجّع زي ما هو (مفيش overscroll-behavior على html أو body). */
 .wrap,.dhikr,.card{max-width:100%}
 .dhikr .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tool{flex-direction:column;gap:4px;min-width:0;padding:10px 6px;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere}
@@ -385,3 +383,26 @@ html{overscroll-behavior-y:none}
 .tool span{min-width:0;font-size:.94em;overflow-wrap:anywhere;word-break:break-word}
 .dhikr .tools .tool{flex:none}
 @media (max-width:330px){.dhikr .tools{gap:6px}.tool{font-size:.7em;padding:9px 5px}.tool svg{width:17px;height:17px}}
+
+/* ---------- شريط «فيه نسخة جديدة» ---------- */
+.updbar{position:fixed;top:0;left:0;right:0;z-index:46;max-width:520px;margin:0 auto;
+  display:flex;align-items:center;gap:10px;padding:9px 10px 10px 13px;border-radius:0 0 16px 16px;
+  background:linear-gradient(160deg,#0F4433,#0A3327);color:#FBF3DF;border:1px solid rgba(217,185,120,.45);border-top:0;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.6);animation:updin .26s ease-out}
+@keyframes updin{from{transform:translateY(-14px);opacity:0}to{transform:translateY(0);opacity:1}}
+body.inst-on .updbar{top:var(--inst-h,64px)}
+.updbar .ui{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(217,185,120,.35)}
+.updbar .ui svg{width:18px;height:18px;stroke:var(--gold-2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.updbar .ut{flex:1;min-width:0}
+.updbar b{display:block;font-size:.78em;font-weight:800;line-height:1.5}
+.updbar span{display:block;font-size:.64em;opacity:.8;margin-top:2px;line-height:1.6}
+.updbar .ub{flex:0 0 auto;border:0;border-radius:12px;padding:9px 15px;font:inherit;font-size:.74em;font-weight:800;
+  color:#241A06;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.updbar .ub:active{transform:scale(.96)}
+.updbar .ux{flex:0 0 auto;width:26px;height:26px;border:0;border-radius:8px;background:rgba(255,255,255,.09);color:#FBF3DF;
+  display:grid;place-items:center;font:inherit;font-size:.9em;line-height:1}
+body.upd-on #app{padding-top:var(--upd-h,56px)}
+body.upd-on .topbar{top:var(--upd-h,56px)}
+body.upd-on.inst-on #app{padding-top:calc(var(--inst-h,64px) + var(--upd-h,56px))}
+body.upd-on.inst-on .topbar{top:calc(var(--inst-h,64px) + var(--upd-h,56px))}
