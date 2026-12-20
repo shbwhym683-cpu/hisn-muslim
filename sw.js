@@ -1,5 +1,5 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v8';
+var CACHE = 'hisn-v9';
 var ASSETS = [
   './',
   'index.html',
@@ -27,7 +27,8 @@ self.addEventListener('install', function(e){
   e.waitUntil(
     caches.open(CACHE).then(function(c){
       return Promise.all(ASSETS.map(function(u){
-        return c.add(u).catch(function(){ /* missing optional asset */ });
+        /* cache:'reload' عشان التحديث مايجيبش نسخة قديمة من كاش المتصفح */
+        return c.add(new Request(u,{cache:'reload'})).catch(function(){ /* missing optional asset */ });
       }));
     }).then(function(){ return self.skipWaiting(); })
   );
