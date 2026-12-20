@@ -305,6 +305,12 @@ A.runSearch = function(q){
   if(!r.topics.length && !r.items.length){
     html='<div class="empty"><div class="big">'+A.ico('search')+'</div>مفيش نتيجة للكلمة دي.<br>جرّب: رزق، هم، خوف، زواج، نوم، شفاء.</div>';
   }
+  if(window.JIBAL&&A.jbFind){
+    var jf=A.jbFind(q);
+    if(jf.length){
+      html+='<div class="sec-title" style="margin:16px 18px 8px"><span>من جبال الحسنات</span><span class="ln"></span><button class="more" data-go="jibal">الكل</button></div>'+A.jbList(jf);
+    }
+  }
   box.innerHTML=html;
 };
 A.libSearch = function(q){

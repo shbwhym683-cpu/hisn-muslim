@@ -33,6 +33,7 @@ A.ROUTES.home = function(){
      '<button class="row" data-go="ruqya"><span class="ic">'+ico('shield')+'</span><span class="tx"><b>الرقية الشرعية</b><span>قرآن وأدعية ثابتة بصوت '+A.esc(window.HISN_AUDIO?window.HISN_AUDIO.ruqya.reciter:'')+'</span></span><span class="go">'+ico('chevron')+'</span></button>'+
      '<button class="row" data-go="audios"><span class="ic">'+ico('headphones')+'</span><span class="tx"><b>المكتبة الصوتية</b><span>اسمع أي باب أو نزّله للجهاز</span></span><span class="go">'+ico('chevron')+'</span></button>'+
    '</div></div>'+
+   '<div class="wrap" style="margin-top:12px"><button class="jb-banner" data-go="jibal"><span class="jb-bn-ic">'+ico('star')+'</span><span class="jb-bn-tx"><b>جبال الحسنات</b><span>أذكارٌ وأحاديث بأجورها الثابتة في الصحيح</span></span><span class="jb-bn-go">'+ico('chevron')+'</span></button></div>'+
    '<div class="quick">'+quick+'</div>'+
    '<div class="sec-title"><span>ذكر اليوم</span><span class="ln"></span><button class="more" data-go="d/'+dod.c+'/'+dod.i+'">اقرأ</button></div>'+
    '<div class="wrap"><div class="dod"><div class="top">'+ico('star')+'<span>'+A.esc(A.BY[dod.c].title)+'</span></div>'+

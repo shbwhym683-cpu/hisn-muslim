@@ -72,6 +72,8 @@ A.search = function(q){
 
 A.ROUTES.fav = function(){
   var list=A.S.fav.map(function(id){
+    var jj=(window.A.jbById?A.jbById(id):null);
+    if(jj) return {j:jj,id:id};
     var p=id.split(':'); var c=A.BY[+p[0]]; if(!c) return null; var it=c.items[+p[1]]; if(!it) return null;
     return {c:c,it:it,id:id};
   }).filter(Boolean);
@@ -82,6 +84,7 @@ A.ROUTES.fav = function(){
   } else {
     html='<div class="sec-title" style="margin:6px 18px 10px"><span>'+A.ar(list.length)+' محفوظ</span><span class="ln"></span></div><div class="list">'+
       list.map(function(x){
+        if(x.j) return '<div class="row"><button class="row" style="padding:0;border:0;flex:1" data-go="jitem/'+x.j.id+'"><span class="ic">'+A.ico('star')+'</span><span class="tx"><b>'+A.esc(x.j.title)+'</b><span>جبال الحسنات · '+A.esc(x.j.book)+' '+A.esc(x.j.number)+'</span></span></button><button class="tool" style="flex:0 0 auto;padding:8px" data-act="jb-fav" data-id="'+x.j.id+'" aria-label="إزالة">'+A.ico('trash')+'</button></div>';
         return '<div class="row"><button class="row" style="padding:0;border:0;flex:1" data-go="d/'+x.c.id+'/'+x.it.i+'"><span class="ic">'+A.ico('bookmark')+'</span><span class="tx"><b>'+A.esc(x.c.title)+'</b><span>'+A.esc(x.it.t.slice(0,60))+'…</span></span></button><button class="tool" style="flex:0 0 auto;padding:8px" data-act="unfav" data-id="'+x.id+'" aria-label="إزالة">'+A.ico('trash')+'</button></div>';
       }).join('')+'</div>';
   }

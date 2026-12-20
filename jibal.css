@@ -1,0 +1,103 @@
+/* جبال الحسنات — أنماط القسم (أخضر زمردي + ذهبي + عاجي، RTL) */
+
+.jb-banner{width:100%;display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius);border:1px solid rgba(217,185,120,.55);
+  background:linear-gradient(150deg,#0B3B2E,#14503C 60%,#0A3327);color:#F7F0DE;box-shadow:0 14px 30px -18px rgba(11,59,46,.9);position:relative;overflow:hidden;text-align:right}
+.jb-banner::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:56px 56px;opacity:.14;pointer-events:none}
+.jb-bn-ic{position:relative;width:42px;height:42px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:rgba(217,185,120,.18);border:1px solid rgba(217,185,120,.45)}
+.jb-bn-ic svg{width:22px;height:22px;stroke:var(--gold-2);fill:none;stroke-width:1.6}
+.jb-bn-tx{position:relative;flex:1;min-width:0}
+.jb-bn-tx b{display:block;font-size:.95em;font-weight:700}
+.jb-bn-tx span{display:block;font-size:.68em;opacity:.82;margin-top:2px}
+.jb-bn-go{position:relative;width:20px;height:20px;opacity:.85}
+.jb-bn-go svg{width:20px;height:20px;stroke:var(--gold-2);fill:none;stroke-width:2}
+
+/* hero داخل القسم */
+.jb-hero{margin:4px 18px 0;padding:18px;border-radius:var(--radius-lg);position:relative;overflow:hidden;color:#F7F0DE;
+  background:linear-gradient(160deg,#0B3B2E,#124A38 55%,#0A3327);box-shadow:0 18px 40px -22px rgba(11,59,46,.9)}
+.jb-hero::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:64px 64px;opacity:.15;pointer-events:none}
+.jb-h1{position:relative;display:flex;align-items:center;gap:8px;font-size:1.16em;font-weight:700}
+.jb-h1 svg{width:22px;height:22px;stroke:var(--gold-2);fill:none;stroke-width:1.6}
+.jb-h2{position:relative;margin-top:6px;font-size:.76em;line-height:1.9;opacity:.86}
+.jb-h3{position:relative;margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.68em;opacity:.8}
+.jb-dot{width:3px;height:3px;border-radius:50%;background:var(--gold-2)}
+
+/* شبكة الأقسام */
+.jb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.jb-cat{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:16px;text-align:right;
+  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.jb-cat:active{transform:scale(.985)}
+.jb-cic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--gold-3);border:1px solid var(--gold-2)}
+.jb-cic svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.jb-cn{font-size:.78em;font-weight:700;line-height:1.5;color:var(--emerald-2)}
+[data-theme="night"] .jb-cn{color:var(--gold-2)}
+.jb-cc{font-size:.64em;color:var(--muted)}
+
+/* كروت الأذكار */
+.jb-list{display:flex;flex-direction:column;gap:12px;padding:0 18px}
+.jb-card{display:block;width:100%;text-align:right;padding:14px 16px;border-radius:18px;background:var(--paper);
+  border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.jb-card::after{content:"";position:absolute;top:0;right:0;width:3px;height:100%;background:linear-gradient(180deg,var(--gold-2),var(--gold));opacity:.85}
+.jb-card:active{transform:scale(.99)}
+.jb-card.done{border-color:var(--gold-2)}
+.jb-ct{display:block;font-size:.9em;font-weight:700;color:var(--emerald-2);margin-bottom:6px}
+[data-theme="night"] .jb-ct{color:var(--gold-2)}
+.jb-tick{font-style:normal;color:var(--gold);font-size:.9em}
+.jb-cx{display:block;font-family:AmiriX,serif;font-size:1.02em;line-height:1.95;color:var(--ink);margin-bottom:6px}
+.jb-cr{display:block;font-size:.74em;line-height:1.85;color:var(--ink-2);background:var(--paper-2);border-right:2px solid var(--gold-2);
+  padding:6px 10px;border-radius:8px;margin-bottom:8px}
+.jb-cm{display:flex;flex-wrap:wrap;gap:6px}
+.jb-chip{font-size:.62em;padding:3px 9px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);color:var(--muted)}
+.jb-chip-n{background:var(--gold-3);border-color:var(--gold-2);color:var(--gold);font-weight:700}
+
+/* رأس قسم */
+.jb-chead{display:flex;align-items:center;gap:12px;margin:4px 18px 14px;padding:14px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.jb-chead svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;flex:0 0 auto}
+.jb-chead b{display:block;font-size:.92em;color:var(--emerald-2)}
+[data-theme="night"] .jb-chead b{color:var(--gold-2)}
+.jb-chead span{display:block;font-size:.68em;color:var(--muted);margin-top:2px;line-height:1.7}
+
+/* صفحة الذكر */
+.jb-detail{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:18px 16px;margin-top:4px}
+.jb-dt{font-size:1.06em;font-weight:700;color:var(--emerald-2);margin-bottom:12px}
+[data-theme="night"] .jb-dt{color:var(--gold-2)}
+.jb-dtext{font-family:AmiriX,serif;font-size:1.2em;line-height:2.15;color:var(--ink);text-align:right}
+.jb-dtext .q{color:var(--emerald-3);font-family:QuranX,AmiriX,serif}
+[data-theme="night"] .jb-dtext .q{color:var(--gold-2)}
+.jb-dcount{margin-top:10px;font-size:.72em;color:var(--gold);font-weight:700}
+.jb-reward{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--gold-3);border:1px solid var(--gold-2)}
+[data-theme="night"] .jb-reward{background:rgba(217,185,120,.10)}
+.jb-rl{display:flex;align-items:center;gap:6px;font-size:.68em;font-weight:700;color:var(--gold);margin-bottom:6px}
+.jb-rl svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.jb-reward div{font-size:.82em;line-height:1.95;color:var(--ink)}
+.jb-meta{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.jb-mrow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:.74em;border-bottom:1px dashed var(--line)}
+.jb-mrow:last-child{border-bottom:0}
+.jb-mrow span{color:var(--muted);flex:0 0 auto}
+.jb-mrow b{font-weight:600;text-align:left;color:var(--ink-2)}
+.jb-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:.74em;color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold-2);padding-bottom:2px}
+.jb-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+.jb-explain{margin-top:14px;font-size:.76em;line-height:1.95;color:var(--ink-2)}
+.jb-explain b{display:block;color:var(--emerald-2);margin-bottom:4px;font-size:.95em}
+[data-theme="night"] .jb-explain b{color:var(--gold-2)}
+.jb-full{margin-top:12px;font-size:.72em;color:var(--muted)}
+.jb-full summary{cursor:pointer;font-weight:700;color:var(--emerald-2);padding:6px 0}
+[data-theme="night"] .jb-full summary{color:var(--gold-2)}
+.jb-full div{margin-top:8px;font-family:AmiriX,serif;font-size:1.12em;line-height:2;color:var(--ink-2);background:var(--paper-2);padding:10px;border-radius:10px;border:1px solid var(--line)}
+.jb-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* العدّاد */
+.jb-counter{margin:16px 18px 0;position:relative;display:grid;place-items:center;padding:16px;border-radius:var(--radius-lg);
+  background:linear-gradient(160deg,#0B3B2E,#124A38 60%,#0A3327);color:#F7F0DE;box-shadow:0 16px 34px -20px rgba(11,59,46,.9);cursor:pointer}
+.jb-counter.done{background:linear-gradient(160deg,#1E6B52,#13513E 60%,#0B3B2E)}
+.jb-counter svg{width:150px;height:150px;display:block}
+.jb-counter svg .bgr{fill:none;stroke:rgba(247,240,222,.18);stroke-width:9}
+.jb-counter svg .fgr{fill:none;stroke:var(--gold-2);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:62px 62px;transition:stroke-dashoffset .18s linear}
+.jb-cin{position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);text-align:center;pointer-events:none}
+.jb-big{font-size:2.1em;font-weight:700;line-height:1;letter-spacing:1px}
+.jb-of{font-size:.66em;opacity:.8;margin-top:4px}
+.jb-hint{margin-top:8px;font-size:.68em;opacity:.85}
+.jb-counter.done .jb-big{animation:jbpop .5s ease}
+@keyframes jbpop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.jb-nocount{display:flex;align-items:center;gap:10px;padding:14px;font-size:.76em;line-height:1.9;color:var(--ink-2)}
+.jb-nocount svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6;flex:0 0 auto}

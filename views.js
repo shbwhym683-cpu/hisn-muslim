@@ -8,6 +8,7 @@ A.ROUTES.library = function(){
   }).join('');
   return {top:A.topPage('مكتبة الأذكار','٩ أقسام · '+ar(A.CH.length)+' باب'), html:
     '<div class="searchbar">'+ico('search')+'<input id="libq" type="search" placeholder="ابحث باسم الذكر أو الباب…" aria-label="بحث في المكتبة"></div>'+
+    '<div class="wrap" style="margin-top:12px"><button class="jb-banner" data-go="jibal"><span class="jb-bn-ic">'+ico('star')+'</span><span class="jb-bn-tx"><b>جبال الحسنات</b><span>أذكارٌ وأحاديث بأجورها الثابتة في الصحيح</span></span><span class="jb-bn-go">'+ico('chevron')+'</span></button></div>'+
     '<div class="sec-title" style="margin:14px 18px 10px"><span>الأقسام</span><span class="ln"></span></div>'+
     '<div class="list" id="liblist">'+rows+'</div>'+
     '<div id="libresults"></div>'+
