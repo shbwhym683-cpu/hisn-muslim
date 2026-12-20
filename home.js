@@ -20,12 +20,15 @@ A.ROUTES.home = function(){
     return '<button class="cattile" data-go="cat/'+ci+'"><span class="ic">'+ico(c.icon)+'</span><span class="lb">'+A.esc(c.title)+'</span></button>';
   }).join('');
   var t=A.today();
+  var due=A.dueRem();
+  var banner=due?('<div class="wrap" style="margin-top:12px"><div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:10px;border-color:var(--gold-2);box-shadow:0 8px 22px -14px rgba(185,143,62,.9)">'+ico('bell')+'<div style="flex:1;min-width:0"><b style="font-size:.84em;display:block">حان وقت '+A.esc(due.title)+'</b><div style="font-size:.66em;color:var(--muted)">'+A.timeAr(due.t)+'</div></div><button class="btn" data-go="rem">افتح</button><button class="tool" style="flex:0 0 auto;padding:9px" data-act="rem-ack" data-id="'+due.id+'" aria-label="تم">'+ico('check')+'</button></div></div>'):'';
   return {top:A.topHome(), html:
    '<section class="hero"><div class="row"><div><div class="hi">حصن المسلم</div><div class="greet">'+A.greet()+'</div>'+
      '<div class="dates"><span>'+A.esc(A.hijri())+'</span><span class="dot"></span><span>'+A.esc(A.greg())+'</span></div></div>'+
      '<div class="moon">'+ico('moon')+'</div></div>'+
      '<button class="searchcard" data-go="search"><span class="ic">'+ico('search')+'</span><span style="flex:1"><b>ماذا تريد أن تذكّر؟</b><span>احكِ لي شعورك أو حالتك…</span></span></button>'+
    '</section>'+
+   banner+
    '<div class="quick">'+quick+'</div>'+
    '<div class="sec-title"><span>ذكر اليوم</span><span class="ln"></span><button class="more" data-go="d/'+dod.c+'/'+dod.i+'">اقرأ</button></div>'+
    '<div class="wrap"><div class="dod"><div class="top">'+ico('star')+'<span>'+A.esc(A.BY[dod.c].title)+'</span></div>'+
