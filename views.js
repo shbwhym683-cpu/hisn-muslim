@@ -35,13 +35,16 @@ A.ROUTES.ch = function(args){
   var done=A.chapDone(c), pct=Math.round(done/c.items.length*100);
   var rows=c.items.map(function(it,k){
     var d=!!A.S.done[A.idOf(it)];
-    return '<button class="row" data-go="d/'+c.id+'/'+k+'"><span class="ic" style="'+(d?'background:var(--gold-3);border-color:var(--gold-2)':'')+'">'+(d?A.ico('check'):A.ar(k+1))+'</span><span class="tx"><b style="white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+A.esc(it.t.slice(0,110))+'</b><span>'+(it.r?A.esc(it.r.slice(0,52)):'حصن المسلم '+A.ar(it.h))+'</span></span><span class="go">'+A.ico('chevron')+'</span></button>';
+    var au=(A.AU&&A.AU.hasAudio)?A.AU.hasAudio(A.AU.reciter(),c.id):false;
+    return '<div class="rwrap"><button class="row" data-go="d/'+c.id+'/'+k+'"><span class="ic" style="'+(d?'background:var(--gold-3);border-color:var(--gold-2)':'')+'">'+(d?A.ico('check'):A.ar(k+1))+'</span><span class="tx"><b style="white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+A.esc(it.t.slice(0,110))+'</b><span>'+(it.r?A.esc(it.r.slice(0,52)):'حصن المسلم '+A.ar(it.h))+'</span></span><span class="go">'+A.ico('chevron')+'</span></button>'+
+      (au?'<button class="rplay" data-act="au-play" data-rec="'+A.AU.reciter()+'" data-ch="'+c.id+'" aria-label="استماع">'+A.ico('play')+'</button>':'')+'</div>';
   }).join('');
   return {top:A.topPage(c.title,A.ar(c.items.length)+' ذكر'), html:
     '<div class="wrap" style="margin-top:4px"><div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:10px">'+
       '<div style="flex:1"><div style="font-size:.72em;color:var(--muted)">أكملت '+A.ar(done)+' من '+A.ar(c.items.length)+'</div>'+
       '<div style="height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:'+pct+'%;background:linear-gradient(90deg,var(--gold-2),var(--gold))"></i></div></div>'+
       '<div style="font-weight:700;color:var(--emerald)">'+A.ar(pct)+'٪</div></div></div>'+
+    (A.auCard?A.auCard(id):'')+
     '<div class="list" style="margin-top:14px">'+rows+'</div>'+
     '<div class="footnote">المصادر من حواشي «حصن المسلم»؛ رقم الذكر كما في الكتاب.</div>'
   };
@@ -63,6 +66,7 @@ A.ROUTES.d = function(args){
       '<div class="src">المصدر: '+A.srcLine(it)+'</div>'+
       (it.note?'<div class="src" style="color:var(--gold);margin-top:4px">هذا إرشاد من الباب وليس نص ذكر.</div>':'')+
       '<div class="tools">'+
+        (A.AU&&A.AU.hasAudio&&A.AU.hasAudio(A.AU.reciter(),c.id)?'<button class="tool" data-act="au-play" data-rec="'+A.AU.reciter()+'" data-ch="'+c.id+'">'+A.ico('play')+'<span>'+(c.items.length>1?'سماع الباب':'استماع')+'</span></button>':'')+
         '<button class="tool '+(isFav?'on':'')+'" data-act="fav" data-id="'+id+'">'+A.ico('bookmark')+'<span>'+(isFav?'محفوظ':'حفظ')+'</span></button>'+
         '<button class="tool" data-act="copy" data-id="'+id+'">'+A.ico('copy')+'<span>نسخ</span></button>'+
         '<button class="tool" data-act="share" data-id="'+id+'">'+A.ico('share')+'<span>مشاركة</span></button>'+

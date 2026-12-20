@@ -1,5 +1,5 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v4';
+var CACHE = 'hisn-v5';
 var ASSETS = [
   './',
   'index.html',
@@ -8,6 +8,8 @@ var ASSETS = [
   'home.js',
   'views.js',
   'tools.js',
+  'audio-data.js',
+  'audio.js',
   'more.js',
   'data.js',
   'manifest.webmanifest',
@@ -32,7 +34,8 @@ self.addEventListener('install', function(e){
 self.addEventListener('activate', function(e){
   e.waitUntil(
     caches.keys().then(function(keys){
-      return Promise.all(keys.filter(function(k){ return k!==CACHE; }).map(function(k){ return caches.delete(k); }));
+      /* التنزيلات الصوتية في كاش منفصل (hisn-audio-*) وما بتتمسحش مع تحديث التطبيق */
+      return Promise.all(keys.filter(function(k){ return k!==CACHE && k.indexOf('hisn-audio-')!==0; }).map(function(k){ return caches.delete(k); }));
     }).then(function(){ return self.clients.claim(); })
   );
 });

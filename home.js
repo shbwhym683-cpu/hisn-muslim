@@ -29,6 +29,10 @@ A.ROUTES.home = function(){
      '<button class="searchcard" data-go="search"><span class="ic">'+ico('search')+'</span><span style="flex:1"><b>ماذا تريد أن تذكّر؟</b><span>احكِ لي شعورك أو حالتك…</span></span></button>'+
    '</section>'+
    banner+
+   '<div class="wrap" style="margin-top:12px"><div class="card" style="overflow:hidden">'+
+     '<button class="row" data-go="ruqya"><span class="ic">'+ico('shield')+'</span><span class="tx"><b>الرقية الشرعية</b><span>قرآن وأدعية ثابتة بصوت '+A.esc(window.HISN_AUDIO?window.HISN_AUDIO.ruqya.reciter:'')+'</span></span><span class="go">'+ico('chevron')+'</span></button>'+
+     '<button class="row" data-go="audios"><span class="ic">'+ico('headphones')+'</span><span class="tx"><b>المكتبة الصوتية</b><span>اسمع أي باب أو نزّله للجهاز</span></span><span class="go">'+ico('chevron')+'</span></button>'+
+   '</div></div>'+
    '<div class="quick">'+quick+'</div>'+
    '<div class="sec-title"><span>ذكر اليوم</span><span class="ln"></span><button class="more" data-go="d/'+dod.c+'/'+dod.i+'">اقرأ</button></div>'+
    '<div class="wrap"><div class="dod"><div class="top">'+ico('star')+'<span>'+A.esc(A.BY[dod.c].title)+'</span></div>'+

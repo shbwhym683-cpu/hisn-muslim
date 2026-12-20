@@ -65,6 +65,8 @@ A.ROUTES.set = function(){
         '<div class="seg" style="margin-top:10px">'+sc+'</div></div>'+
       '<div class="setrow"><div class="tx"><b>الاهتزاز</b><span>اهتزاز خفيف مع العدّ</span></div><button class="sw '+(S.vib?'on':'')+'" data-act="vib"><i></i></button></div>'+
       '<div class="setrow"><div class="tx"><b>الإشعارات</b><span>تنبيه بمواعيد الأذكار (شوف تفاصيل التذكيرات)</span></div><button class="sw '+(S.notif?'on':'')+'" data-act="notif"><i></i></button></div>'+
+      '<div class="setrow"><div class="tx"><b>التنزيلات الصوتية</b><span>'+(A.AU?A.ar(A.AU.count())+' تسجيل · '+A.AU.size(A.AU.totalBytes()):'تسجيلاتك المحفوظة')+'</span></div><button class="btn" data-go="audios">فتح</button></div>'+
+      '<div class="setrow"><div class="tx"><b>الرقية الشرعية</b><span>استماع وتنزيل</span></div><button class="btn ghost" data-go="ruqya">فتح</button></div>'+
       '<div class="setrow"><div class="tx"><b>تثبيت التطبيق</b><span>أضفه إلى شاشتك الرئيسية</span></div><button class="btn" data-act="install">تثبيت</button></div>'+
       '<div class="setrow"><div class="tx"><b>حذف بياناتي</b><span>المفضلة والعدادات والتذكيرات</span></div><button class="btn ghost" data-act="reset">حذف</button></div>'+
     '</div>'+

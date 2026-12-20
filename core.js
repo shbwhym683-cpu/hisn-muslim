@@ -55,7 +55,7 @@ var DEF={fav:[],done:{},cnt:{},theme:'day',scale:1,vib:true,notif:false,
  rem:[{id:'r1',t:'06:30',title:'أذكار الصباح',c:27,on:true},
       {id:'r2',t:'17:30',title:'أذكار المساء',c:27,on:true},
       {id:'r3',t:'22:30',title:'أذكار النوم',c:28,on:true}],
- stats:{},last:null,tas:{total:0,day:{},target:33,dh:0},fired:{}};
+ stats:{},last:null,tas:{total:0,day:{},target:33,dh:0},fired:{},audio:{dl:{},rec:'dur',rep:'off',seq:true}};
 A.S = (function(){ try{ var raw=localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); for(var k in DEF){ if(!(k in o)) o[k]=DEF[k]; } return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); })();
 A.SAVE_OK = true;
 A.save = function(){ try{ localStorage.setItem(KEY,JSON.stringify(A.S)); }catch(e){ A.SAVE_OK=false; } };
@@ -100,7 +100,7 @@ window.addEventListener('hashchange',A.render);
 
 A.navBar = function(cur){
   var tabs=[['home','الرئيسية','home'],['library','المكتبة','book'],['tasbih','المسبحة','counter'],['search','البحث','search'],['fav','المفضلة','bookmark'],['rem','التذكيرات','bell'],['prog','إنجازاتي','chart'],['set','الإعدادات','gear']];
-  var map={home:'home',library:'library',cat:'library',sec:'library',ch:'library',d:'library',tasbih:'tasbih',search:'search',fav:'fav',rem:'rem',prog:'prog',set:'set'};
+  var map={home:'home',library:'library',cat:'library',sec:'library',ch:'library',d:'library',audios:'library',ruqya:'library',tasbih:'tasbih',search:'search',fav:'fav',rem:'rem',prog:'prog',set:'set'};
   var act=map[cur]||'home';
   return tabs.map(function(t){
     return '<button class="tab '+(act===t[0]?'on':'')+'" data-go="'+t[0]+'">'+ico(t[2])+'<span>'+t[1]+'</span></button>';
