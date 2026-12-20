@@ -78,7 +78,15 @@ A.ROUTES.set = function(){
       'المصدر الرقمي: OpenDua (opendua.org) برخصة CC BY 4.0، مع حواشي الكتاب في التخريج.<br>'+
       'لا يُضاف أي ذكر بغير مصدر، والدرجة تُنقل كما وردت في حواشي الكتاب.'+
     '</div></div>'+
-    '<div class="footnote">الإصدار ١٫٠ — يعمل بدون إنترنت بعد أول تحميل.</div>'
+    '<div class="footnote">الإصدار ١٫٠ — يعمل بدون إنترنت بعد أول تحميل.</div>'+
+    '<div class="sec-title"><span>عن المطور</span><span class="ln"></span></div>'+
+    '<div class="wrap"><div class="devcard">'+
+      '<img class="devava" src="dev-avatar.png" alt="م. أحمد السيد" width="512" height="512" decoding="async">'+
+      '<b class="devname">م. أحمد السيد</b>'+
+      '<span class="devrole">مطور التطبيق</span>'+
+      '<div class="devdua">نسأل الله العلي القدير أن يتقبل هذا العمل خالصًا لوجهه الكريم، وأن يجعله صدقة جارية، ذخرًا ليوم لا ينفع مال ولا بنون، وأن ينفع به كل طالب علم ومستمع في مشارق الأرض ومغاربها.</div>'+
+      '<div class="devline">وادعوا لي بالهداية والتوبة، فدعاء أخٍ لأخيه مستجاب</div>'+
+    '</div></div>'
   };
 };
 

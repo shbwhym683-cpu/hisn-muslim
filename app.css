@@ -359,3 +359,16 @@ body.mini-on #toast{bottom:calc(var(--nav-h) + 82px + var(--safe-b))}
 [data-theme="night"] .rplay{color:var(--gold-2)}
 .rplay svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rplay:active{background:var(--paper-2)}
+
+/* ---------- developer card (settings) ---------- */
+.devcard{position:relative;overflow:hidden;text-align:center;padding:22px 18px 18px;background:linear-gradient(180deg,var(--paper),var(--paper-2));border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.devcard::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:64px 64px;opacity:.05;pointer-events:none}
+.devava{position:relative;display:block;margin:0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 40%;background:var(--paper);border:2px solid var(--gold-2);padding:3px;box-shadow:0 10px 22px -12px rgba(11,59,46,.55)}
+.devname{position:relative;display:block;margin-top:12px;font-size:1.04em;font-weight:700;color:var(--emerald);letter-spacing:.2px}
+.devrole{position:relative;display:block;margin-top:2px;font-size:.7em;font-weight:600;color:var(--gold)}
+.devdua{position:relative;margin-top:16px;padding:14px 16px;border:1px solid var(--gold-2);border-radius:14px;background:var(--paper-2);font-family:AmiriX,serif;font-size:calc(1.04em*var(--fs));line-height:2.05;color:var(--ink-2);text-align:center}
+[data-theme="night"] .devname{color:var(--gold-2)}
+[data-theme="night"] .devcard{background:linear-gradient(180deg,var(--paper),var(--paper-2))}
+[data-theme="night"] .devdua{background:var(--paper)}
+.devline{position:relative;margin-top:14px;font-size:.82em;font-weight:600;line-height:1.9;color:var(--ink-2);text-align:center}
+[data-theme="night"] .devline{color:var(--gold-2)}
