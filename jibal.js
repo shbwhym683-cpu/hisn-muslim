@@ -29,12 +29,19 @@
   A.jbFav = function(id){ return A.S.fav.indexOf(id)>-1; };
   A.jbDoneN = function(){ var n=0; J.items.forEach(function(x){ if(A.S.jdone[x.id]) n++; }); return n; };
 
+  /* تطبيع الأرقام: عربي-هندي ↔ لاتيني، عشان البحث بـ5088 أو ٥٠٨٨ يوصل لنفس الحديث */
+  var dz=function(s){
+    return String(s==null?'':s)
+      .replace(/[٠-٩]/g,function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+      .replace(/[۰-۹]/g,function(d){ return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); });
+  };
+
   A.jbMatch = function(x,q){
     if(!q) return true;
-    var nq=A.nz(q);
+    var nq=A.nz(dz(q));
     if(!nq) return true;
     var toks=nq.split(' ').filter(function(t){ return t.length>1; });
-    var hay=A.nz([x.title,x.text,x.reward,x.narrator,x.book,x.number,x.explain,x.full].join(' '));
+    var hay=A.nz(dz([x.title,x.text,x.reward,x.narrator,x.book,x.number,x.explain,x.full].join(' ')));
     for(var i=0;i<toks.length;i++){ if(hay.indexOf(toks[i])<0) return false; }
     return true;
   };
