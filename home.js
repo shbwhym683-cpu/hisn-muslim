@@ -5,7 +5,7 @@ A.ROUTES.home = function(){
   var d=new Date(); var doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
   var pool=A.ALL.filter(function(it){ var t=it.t.replace(/[^\u0621-\u064A ]/g,'').trim(); return !it.note && t.length>45 && t.length<240; });
   var dod=pool[doy%pool.length];
-  var q=[{t:'الصباح',c:27,ic:'sunrise'},{t:'المساء',c:27,ic:'sunset'},{t:'الصلاة',c:25,ic:'prayer'},{t:'النوم',c:28,ic:'bed'}];
+  var q=[{t:'الصباح',c:27,ic:'sunrise'},{t:'المساء',c:133,ic:'sunset'},{t:'الصلاة',c:25,ic:'prayer'},{t:'النوم',c:28,ic:'bed'}];
   var quick=q.map(function(x){
     var c=A.BY[x.c]; var done=A.chapDone(c); var pct=Math.round(done/c.items.length*100);
     return '<button class="qtile" data-go="ch/'+x.c+'"><span class="ic">'+ico(x.ic)+'</span><span class="lb">'+x.t+'</span><span class="pg">'+ar(done)+'/'+ar(c.items.length)+'</span><span class="bar"><i style="width:'+pct+'%"></i></span></button>';
