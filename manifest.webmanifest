@@ -1,0 +1,19 @@
+{
+  "name": "حصن المسلم — رفيقك اليومي للذكر والدعاء",
+  "short_name": "حصن المسلم",
+  "description": "مكتبة أذكار وأدعية كاملة من كتاب حصن المسلم بتخريج كل ذكر، بحث حسب حالتك، مسبحة، تذكيرات، وتعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EC",
+  "theme_color": "#0B3B2E",
+  "categories": ["lifestyle", "books", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
