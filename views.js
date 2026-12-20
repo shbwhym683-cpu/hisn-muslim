@@ -33,11 +33,15 @@ A.ROUTES.ch = function(args){
   var id=+args[0], c=A.BY[id];
   if(!c) return null;
   var done=A.chapDone(c), pct=Math.round(done/c.items.length*100);
+  var rec0=(A.AU&&A.AU.reciter)?A.AU.reciter():'dur';
   var rows=c.items.map(function(it,k){
     var d=!!A.S.done[A.idOf(it)];
-    var au=(A.AU&&A.AU.hasAudio)?A.AU.hasAudio(A.AU.reciter(),c.id):false;
+    var clip=(A.AU&&A.AU.hasClip)?A.AU.hasClip(rec0,c.id,k):false;
+    var au=(A.AU&&A.AU.hasAudio)?A.AU.hasAudio(rec0,c.id):false;
+    var pbtn=clip?'<button class="rplay" data-act="au-play" data-rec="'+rec0+'" data-ch="'+c.id+'" data-i="'+k+'" aria-label="استماع للذكر">'+A.ico('play')+'</button>'
+      :(au?'<button class="rplay" data-act="au-play" data-rec="'+rec0+'" data-ch="'+c.id+'" aria-label="استماع للباب">'+A.ico('headphones')+'</button>':'');
     return '<div class="rwrap"><button class="row" data-go="d/'+c.id+'/'+k+'"><span class="ic" style="'+(d?'background:var(--gold-3);border-color:var(--gold-2)':'')+'">'+(d?A.ico('check'):A.ar(k+1))+'</span><span class="tx"><b style="white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+A.esc(it.t.slice(0,110))+'</b><span>'+(it.r?A.esc(it.r.slice(0,52)):'حصن المسلم '+A.ar(it.h))+'</span></span><span class="go">'+A.ico('chevron')+'</span></button>'+
-      (au?'<button class="rplay" data-act="au-play" data-rec="'+A.AU.reciter()+'" data-ch="'+c.id+'" aria-label="استماع">'+A.ico('play')+'</button>':'')+'</div>';
+      pbtn+'</div>';
   }).join('');
   return {top:A.topPage(c.title,A.ar(c.items.length)+' ذكر'), html:
     '<div class="wrap" style="margin-top:4px"><div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:10px">'+
@@ -54,6 +58,9 @@ A.ROUTES.d = function(args){
   if(!c||!c.items[i]) return null;
   var it=c.items[i], id=A.idOf(it);
   A.S.last={c:c.id,i:i}; A.save();
+  var rec=(A.AU&&A.AU.reciter)?A.AU.reciter():'dur';
+  var itemTools=(A.auItemTools?A.auItemTools(rec,c.id,i):'');
+  var itemNote=(A.auItemNote?A.auItemNote(rec,c.id,i):'');
   var cnt=A.S.cnt[id]||0, target=it.n||1, pct=Math.min(100,Math.round(cnt/target*100));
   var isFav=A.favHas(it), isDone=!!A.S.done[id];
   var prev=i>0?i-1:null, next=i<c.items.length-1?i+1:null;
@@ -64,9 +71,11 @@ A.ROUTES.d = function(args){
       '<div class="body">'+A.body(it.t)+'</div>'+
       '<div class="rule"></div>'+
       '<div class="src">المصدر: '+A.srcLine(it)+'</div>'+
+      (itemNote?'<div class="src" style="color:var(--muted);margin-top:4px">الصوت: '+A.esc(itemNote)+'، فبيتشغّل من تسجيل الباب.</div>':'')+
       (it.note?'<div class="src" style="color:var(--gold);margin-top:4px">هذا إرشاد من الباب وليس نص ذكر.</div>':'')+
       '<div class="tools">'+
-        (A.AU&&A.AU.hasAudio&&A.AU.hasAudio(A.AU.reciter(),c.id)?'<button class="tool" data-act="au-play" data-rec="'+A.AU.reciter()+'" data-ch="'+c.id+'">'+A.ico('play')+'<span>'+(c.items.length>1?'سماع الباب':'استماع')+'</span></button>':'')+
+        itemTools+
+        (A.AU&&A.AU.hasAudio&&A.AU.hasAudio(rec,c.id)&&(c.items.length>1||!itemTools)?'<button class="tool" data-act="au-play" data-rec="'+rec+'" data-ch="'+c.id+'">'+A.ico('play')+'<span>'+(c.items.length>1?'سماع الباب':'استماع')+'</span></button>':'')+
         '<button class="tool '+(isFav?'on':'')+'" data-act="fav" data-id="'+id+'">'+A.ico('bookmark')+'<span>'+(isFav?'محفوظ':'حفظ')+'</span></button>'+
         '<button class="tool" data-act="copy" data-id="'+id+'">'+A.ico('copy')+'<span>نسخ</span></button>'+
         '<button class="tool" data-act="share" data-id="'+id+'">'+A.ico('share')+'<span>مشاركة</span></button>'+
