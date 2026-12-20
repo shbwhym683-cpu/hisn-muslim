@@ -372,3 +372,13 @@ body.mini-on #toast{bottom:calc(var(--nav-h) + 82px + var(--safe-b))}
 [data-theme="night"] .devdua{background:var(--paper)}
 .devline{position:relative;margin-top:14px;font-size:.82em;font-weight:600;line-height:1.9;color:var(--ink-2);text-align:center}
 [data-theme="night"] .devline{color:var(--gold-2)}
+
+/* ---------- أدوات الذكر: شبكة ٣ أعمدة، أيقونة فوق النص، ومنع السكرول الأفقي ---------- */
+html,body{overflow-x:hidden;max-width:100%}
+#app,.wrap,.dhikr,.card{max-width:100%}
+.dhikr .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tool{flex-direction:column;gap:4px;min-width:0;padding:10px 6px;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.tool svg{width:18px;height:18px;flex:0 0 auto}
+.tool span{min-width:0;font-size:.94em;overflow-wrap:anywhere;word-break:break-word}
+.dhikr .tools .tool{flex:none}
+@media (max-width:330px){.dhikr .tools{gap:6px}.tool{font-size:.7em;padding:9px 5px}.tool svg{width:17px;height:17px}}
