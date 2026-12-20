@@ -126,27 +126,26 @@
     var prev=idx>0?sib[idx-1]:null, next=(idx>-1&&idx<sib.length-1)?sib[idx+1]:null;
     var C=2*Math.PI*54, off=C-(pct/100)*C;
 
-    var counter = target?(
+    var counter =
       '<div class="jb-counter'+(done?' done':'')+'" id="jbCount" data-act="jb-tap" data-id="'+x.id+'">'+
         '<svg viewBox="0 0 124 124" aria-hidden="true"><circle class="bgr" cx="62" cy="62" r="54"/>'+
-        '<circle class="fgr" id="jbArc" cx="62" cy="62" r="54" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/></svg>'+
-        '<div class="jb-cin"><div class="jb-big" id="jbNum">'+ar(cnt)+'</div><div class="jb-of">من '+ar(target)+'</div></div>'+
+        (target?'<circle class="fgr" id="jbArc" cx="62" cy="62" r="54" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/>':'')+
+        '</svg>'+
+        '<div class="jb-cin"><div class="jb-big" id="jbNum">'+ar(cnt)+'</div><div class="jb-of">'+(target?'من '+ar(target):'بغير عدد محدَّد')+'</div></div>'+
         '<div class="jb-hint">'+(done?'تمّ العدد ✓ — تقبّل الله':'اضغط في أي مكان هنا للعدّ')+'</div>'+
       '</div>'+
       '<div class="wrap" style="display:flex;gap:10px;margin-top:12px">'+
         '<button class="btn ghost" style="flex:1;justify-content:center" data-act="jb-reset" data-id="'+x.id+'">تصفير العدّاد</button>'+
         '<button class="btn '+(done?'ghost':'gold')+'" style="flex:1;justify-content:center" data-act="jb-done" data-id="'+x.id+'">'+(done?'تم ✓':'تمّ الذكر')+'</button>'+
-      '</div>'
-    ):(
-      '<div class="wrap"><div class="card jb-nocount">'+ico('spark')+'<div>الحديث مطلقٌ بغير عدد محدَّد، فلا نضع عددًا من عندنا. كرّر ما شئت.</div></div></div>'
-    );
+      '</div>'+
+      (target?'':'<div class="wrap" style="margin-top:10px"><div class="card jb-nocount">'+ico('spark')+'<div>الحديث مطلقٌ بغير عدد محدَّد، فلا نضع عددًا من عندنا. العدّاد للضبط فقط، وكرّر ما شئت.</div></div></div>');
 
     return {top:A.topPage(x.title,'جبال الحسنات'), html:
       '<div class="wrap"><article class="jb-detail">'+
         '<div class="jb-dt">'+A.esc(x.title)+'</div>'+
         '<div class="jb-dtext">'+A.body(x.text)+'</div>'+
         (x.count?'<div class="jb-dcount">'+ar(x.count)+' مرة — '+A.esc(x.countNote)+'</div>':'<div class="jb-dcount">'+A.esc(x.countNote)+'</div>')+
-        '<div class="jb-reward"><span class="jb-rl">'+ico('star')+' الأجر كما ورد في الحديث</span><div>'+A.esc(x.reward)+'</div></div>'+
+        '<div class="jb-reward"><span class="jb-rl">'+ico('star')+' '+(x.grade==='قرآني'?'الأجر كما ورد في الآية':'الأجر كما ورد في الحديث')+'</span><div>'+A.esc(x.reward)+'</div></div>'+
         '<div class="jb-meta">'+
           (x.narrator?'<div class="jb-mrow"><span>الراوي</span><b>'+A.esc(x.narrator)+'</b></div>':'')+
           '<div class="jb-mrow"><span>المصدر</span><b>'+A.esc(x.book)+' — رقم '+A.esc(x.number)+'</b></div>'+
@@ -157,7 +156,7 @@
         '<div class="jb-explain"><b>المعنى باختصار</b><div>'+A.esc(x.explain)+'</div></div>'+
         '<details class="jb-full"><summary>نص الحديث كاملًا كما في المصدر</summary><div>'+A.esc(x.full)+'</div></details>'+
         '<div class="jb-acts">'+
-          (target?'<button class="tool" data-act="jb-go-count" data-id="'+x.id+'">'+ico('counter')+'<span>ابدأ العدّ</span></button>':'')+
+          '<button class="tool" data-act="jb-go-count" data-id="'+x.id+'">'+ico('counter')+'<span>ابدأ العدّ</span></button>'+
           '<button class="tool '+(fav?'on':'')+'" data-act="jb-fav" data-id="'+x.id+'">'+ico('bookmark')+'<span>'+(fav?'محفوظ':'حفظ')+'</span></button>'+
           '<button class="tool" data-act="jb-copy" data-id="'+x.id+'">'+ico('copy')+'<span>نسخ</span></button>'+
           '<button class="tool" data-act="jb-share" data-id="'+x.id+'">'+ico('share')+'<span>مشاركة</span></button>'+
