@@ -1,5 +1,5 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v7';
+var CACHE = 'hisn-v8';
 var ASSETS = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ var ASSETS = [
   'tools.js',
   'audio-data.js',
   'audio.js',
+  'audio-items.js',
   'more.js',
   'data.js',
   'manifest.webmanifest',

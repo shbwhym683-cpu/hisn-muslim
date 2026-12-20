@@ -5,7 +5,8 @@ var A=window.A, AD=window.HISN_AUDIO;
 if(!A||!AD) return;
 
 var CACHE='hisn-audio-v1';
-var KEY=function(rec,ch){ return rec+':'+ch; };
+var ITEMS=window.HISN_AUDIO_ITEMS||null;
+var KEY=function(rec,ch,i){ return rec+':'+ch+((i===undefined||i===null)?'':':'+i); };
 
 /* ---------- أيقونات إضافية ---------- */
 A.ICON.play='<path d="M7 4.5l12 7.5-12 7.5z"/>';
@@ -32,17 +33,40 @@ AU.item=function(rec,ch){
   if(rec==='ruq') return (ch===0||ch==='0')?AD.ruqya.item:null;
   var c=AD.ch[ch]; return c?(c[rec]||null):null;
 };
-AU.url=function(rec,ch){
+AU.url=function(rec,ch,i){
+  var cu=AU.clipUrl(rec,ch,i); if(cu) return cu;
   var it=AU.item(rec,ch); if(!it) return null;
   if(it.u) return it.u;
   var r=recById(rec); var f=('000'+it.f).slice(-3);
   return r.base+r.pat.replace('%03d',f);
 };
-AU.title=function(rec,ch){
+AU.title=function(rec,ch,i){
   if(rec==='ruq') return AD.ruqya.name;
-  var c=A.BY[ch]; return c?c.title:'';
+  var c=A.BY[ch], t=c?c.title:'';
+  if(i!==undefined&&i!==null&&i!==''&&c) t=t+' · ذكر '+A.ar(+i+1);
+  return t;
 };
 AU.hasAudio=function(rec,ch){ return !!AU.item(rec,ch); };
+
+/* ---------- مقطع الذكر الواحد (مصدر فيه ملف لكل ذكر) ---------- */
+AU.clip=function(rec,ch,i){
+  if(!ITEMS||rec!==ITEMS.reciter) return null;
+  if(i===undefined||i===null||i==='') return null;
+  var arr=ITEMS.map[ch]; if(!arr) return null;
+  var c=arr[+i]; return (c&&c.n)?c:null;
+};
+AU.hasClip=function(rec,ch,i){ return !!AU.clip(rec,ch,i); };
+AU.clipUrl=function(rec,ch,i){ var c=AU.clip(rec,ch,i); return c?ITEMS.base+c.n+'.mp3':null; };
+AU.clipCount=function(rec,ch){
+  if(!ITEMS||rec!==ITEMS.reciter) return 0;
+  var arr=ITEMS.map[ch]; if(!arr) return 0;
+  var n=0; for(var i=0;i<arr.length;i++){ if(arr[i]&&arr[i].n) n++; }
+  return n;
+};
+AU.reviewNote=function(rec,ch,i){
+  if(!ITEMS||!ITEMS.review) return '';
+  return ITEMS.review[ch+':'+i]||'';
+};
 AU.list=function(rec){
   var out=[];
   if(rec==='ruq') return [0];
@@ -61,8 +85,8 @@ AU.S=function(){
   if(typeof a.seq!=='boolean') a.seq=true;
   return a;
 };
-AU.has=function(rec,ch){ return !!AU.S().dl[KEY(rec,ch)]; };
-AU.entry=function(rec,ch){ return AU.S().dl[KEY(rec,ch)]||null; };
+AU.has=function(rec,ch,i){ return !!AU.S().dl[KEY(rec,ch,i)]; };
+AU.entry=function(rec,ch,i){ return AU.S().dl[KEY(rec,ch,i)]||null; };
 AU.totalBytes=function(){ var t=0,dl=AU.S().dl; for(var k in dl){ t+=(dl[k]&&dl[k].b)||0; } return t; };
 AU.count=function(){ var n=0,dl=AU.S().dl; for(var k in dl){ if(dl[k]) n++; } return n; };
 
@@ -72,6 +96,13 @@ AU.size=function(n){
   if(kb<1024) return A.ar(Math.max(1,Math.round(kb)))+' كيلوبايت';
   var mb=kb/1024;
   return A.ar(mb.toFixed(mb<10?1:0))+' ميجابايت';
+};
+AU.curDur=function(){
+  if(!AU.cur) return 0;
+  if(AU.cur.i!==null&&AU.cur.i!==undefined){
+    var c=AU.clip(AU.cur.rec,AU.cur.ch,AU.cur.i); if(c&&c.d) return c.d;
+  }
+  var it=AU.item(AU.cur.rec,AU.cur.ch)||{}; return it.d||0;
 };
 AU.durText=function(s){
   if(!s||!isFinite(s)) return '';
@@ -90,15 +121,18 @@ AU.busy={};       /* تنزيلات جارية: pct */
 function revoke(){ if(AU.blobUrl){ try{ URL.revokeObjectURL(AU.blobUrl); }catch(e){} AU.blobUrl=null; } }
 AU.revoke=revoke;
 
-AU.play=function(rec,ch){
-  if(!AU.hasAudio(rec,ch)) return false;
-  if(AU.cur && AU.cur.rec===rec && AU.cur.ch===ch){ AU.toggle(); return true; }
-  var url=AU.url(rec,ch), k=KEY(rec,ch);
+AU.play=function(rec,ch,i){
+  var asItem=(i!==undefined&&i!==null&&i!=='');
+  if(asItem){ i=+i; if(!AU.hasClip(rec,ch,i)){ asItem=false; i=null; } } else { i=null; }
+  if(!asItem && !AU.hasAudio(rec,ch)) return false;
+  var curI=(AU.cur&&AU.cur.i!==undefined&&AU.cur.i!==null)?+AU.cur.i:null;
+  if(AU.cur && AU.cur.rec===rec && AU.cur.ch===ch && curI===i){ AU.toggle(); return true; }
+  var url=AU.url(rec,ch,i), k=KEY(rec,ch,i);
   function go(src,local){
     if(AU.blobUrl && AU.blobUrl!==src) revoke();
     AU.blobUrl = local ? src : null;
     AU.audio.src=src;
-    AU.cur={rec:rec,ch:ch,local:local};
+    AU.cur={rec:rec,ch:ch,i:i,local:local};
     var p=AU.audio.play();
     if(p&&p.catch) p.catch(function(){ A.toast('تعذّر تشغيل التسجيل'); });
     AU.paint();
@@ -107,7 +141,7 @@ AU.play=function(rec,ch){
     if(navigator.onLine===false){ A.toast('محتاج إنترنت، أو نزّل التسجيل الأول'); return; }
     go(url,false);
   }
-  if(AU.has(rec,ch) && window.caches){
+  if(AU.has(rec,ch,i) && window.caches){
     caches.open(CACHE).then(function(c){ return c.match(url); }).then(function(res){
       if(!res){ delete AU.S().dl[k]; A.save(); AU.paint(); stream(); return; }
       return res.blob().then(function(b){ AU.blobUrl=URL.createObjectURL(b); go(AU.blobUrl,true); });
@@ -136,6 +170,12 @@ AU.seekBy=function(d){
 };
 AU.step=function(dir){
   if(!AU.cur) return;
+  if(AU.cur.i!==null&&AU.cur.i!==undefined){
+    var c0=A.BY[AU.cur.ch], clips=[];
+    if(c0) for(var k0=0;k0<c0.items.length;k0++){ if(AU.hasClip(AU.cur.rec,AU.cur.ch,k0)) clips.push(k0); }
+    var ci=clips.indexOf(+AU.cur.i), cn=ci+dir;
+    if(ci>=0 && cn>=0 && cn<clips.length){ AU.play(AU.cur.rec,AU.cur.ch,clips[cn]); return; }
+  }
   var list=AU.list(AU.cur.rec), i=list.indexOf(AU.cur.ch);
   if(i<0){ i=0; }
   var n=i+dir;
@@ -154,6 +194,12 @@ AU.setRec=function(id){
 audio.addEventListener('ended',function(){
   var s=AU.S();
   if(s.rep==='one'){ try{ audio.currentTime=0; audio.play(); }catch(e){} return; }
+  if(s.seq && AU.cur && AU.cur.i!==null && AU.cur.i!==undefined){
+    var c0=A.BY[AU.cur.ch], clips=[];
+    if(c0) for(var k0=0;k0<c0.items.length;k0++){ if(AU.hasClip(AU.cur.rec,AU.cur.ch,k0)) clips.push(k0); }
+    var ci=clips.indexOf(+AU.cur.i);
+    if(ci>=0 && ci+1<clips.length){ AU.play(AU.cur.rec,AU.cur.ch,clips[ci+1]); return; }
+  }
   if(s.seq && AU.cur){
     var list=AU.list(AU.cur.rec), i=list.indexOf(AU.cur.ch), n=i+1;
     if(n<list.length){ AU.play(AU.cur.rec,list[n]); return; }
@@ -179,10 +225,12 @@ audio.addEventListener('error',function(){
 });
 
 /* ---------- التنزيل ---------- */
-AU.download=function(rec,ch){
-  var url=AU.url(rec,ch); if(!url) return;
-  var k=KEY(rec,ch);
-  if(AU.has(rec,ch)){ A.toast('التسجيل منزّل بالفعل'); return; }
+AU.download=function(rec,ch,i){
+  var asItem=(i!==undefined&&i!==null&&i!=='');
+  if(asItem){ i=+i; if(!AU.hasClip(rec,ch,i)){ asItem=false; i=null; } } else { i=null; }
+  var url=AU.url(rec,ch,i); if(!url) return;
+  var k=KEY(rec,ch,i);
+  if(AU.has(rec,ch,i)){ A.toast('التسجيل منزّل بالفعل'); return; }
   if(AU.busy[k]) return;
   if(!window.caches || !window.fetch){ A.toast('المتصفح ده مايدعمش حفظ التسجيلات'); return; }
   var it=AU.item(rec,ch)||{};
@@ -207,7 +255,7 @@ AU.download=function(rec,ch){
     var resp=new Response(blob,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(blob.size)}});
     return caches.open(CACHE).then(function(c){ return c.put(url,resp); }).then(function(){
       var s=AU.S();
-      s.dl[k]={b:blob.size,t:Date.now(),rec:rec,ch:ch};
+      s.dl[k]={b:blob.size,t:Date.now(),rec:rec,ch:ch,i:i};
       A.save();
       delete AU.busy[k];
       AU.refresh();
@@ -220,11 +268,13 @@ AU.download=function(rec,ch){
   });
 };
 
-AU.remove=function(rec,ch){
-  var url=AU.url(rec,ch), k=KEY(rec,ch);
+AU.remove=function(rec,ch,i){
+  if(i===undefined||i==='') i=null;
+  var url=AU.url(rec,ch,i), k=KEY(rec,ch,i);
   var done=function(){
     delete AU.S().dl[k]; A.save();
-    if(AU.cur && AU.cur.rec===rec && AU.cur.ch===ch && AU.cur.local) AU.stop();
+    var curI=(AU.cur&&AU.cur.i!==undefined)?AU.cur.i:null;
+    if(AU.cur && AU.cur.rec===rec && AU.cur.ch===ch && curI===i && AU.cur.local) AU.stop();
     AU.refresh();
     A.toast('تم حذف التسجيل');
   };
@@ -238,7 +288,7 @@ AU.removeAll=function(){
   if(!window.caches) return fin();
   caches.open(CACHE).then(function(c){
     return Promise.all(keys.map(function(k){
-      var e=s.dl[k]; var u=e?AU.url(e.rec,e.ch):null; return u?c.delete(u):null;
+      var e=s.dl[k]; var u=e?AU.url(e.rec,e.ch,e.i):null; return u?c.delete(u):null;
     }));
   }).then(fin).catch(fin);
 };
@@ -265,7 +315,7 @@ AU.paint=function(){
   if(!AU.cur){ mini.hidden=true; mini.innerHTML=''; document.body.classList.remove('mini-on'); AU.paintSheet(); return; }
   mini.hidden=false; document.body.classList.add('mini-on');
   var playing=!audio.paused && !audio.ended;
-  var t=AU.title(AU.cur.rec,AU.cur.ch);
+  var t=AU.title(AU.cur.rec,AU.cur.ch,AU.cur.i);
   var sub=AU.cur.rec==='ruq'?AD.ruqya.reciter:(AU.recName(AU.cur.rec)+(AU.cur.local?' · منزّل':''));
   mini.innerHTML=
     '<div class="mini-in">'+
@@ -285,7 +335,7 @@ AU.tick=function(){
   if(bar) bar.style.width=pct+'%';
   var cur=el('pCur'), tot=el('pTot'), sl=el('pSeek');
   if(cur) cur.textContent=AU.durText(audio.currentTime);
-  if(tot) tot.textContent=dur?AU.durText(dur):(AU.item(AU.cur.rec,AU.cur.ch)||{}).d?AU.durText((AU.item(AU.cur.rec,AU.cur.ch)||{}).d):'';
+  if(tot) tot.textContent=dur?AU.durText(dur):(AU.curDur()?AU.durText(AU.curDur()):'');
   if(sl && !sl._drag){ sl.value=String(pct); }
 };
 
@@ -293,18 +343,19 @@ AU.paintSheet=function(){
   var box=el('pSheetBody');
   if(!box) return;
   if(!AU.cur){ box.innerHTML=''; return; }
-  var rec=AU.cur.rec, ch=AU.cur.ch;
+  var rec=AU.cur.rec, ch=AU.cur.ch, ci=AU.cur.i;
   var it=AU.item(rec,ch)||{};
+  var clip=(ci!==null&&ci!==undefined)?AU.clip(rec,ch,ci):null;
   var playing=!audio.paused && !audio.ended;
   var s=AU.S();
-  var has=AU.has(rec,ch);
-  var busy=AU.busy[KEY(rec,ch)];
-  var dur=isFinite(audio.duration)&&audio.duration>0?audio.duration:(it.d||0);
+  var has=AU.has(rec,ch,ci);
+  var busy=AU.busy[KEY(rec,ch,ci)];
+  var dur=isFinite(audio.duration)&&audio.duration>0?audio.duration:(AU.curDur()||0);
   box.innerHTML=
     '<div class="psheet">'+
       '<div class="ptop"><span class="pic">'+ic(rec==='ruq'?'radio':'headphones')+'</span>'+
-        '<div style="flex:1;min-width:0"><b>'+A.esc(AU.title(rec,ch))+'</b>'+
-        '<span>'+A.esc(rec==='ruq'?AD.ruqya.reciter:AU.recName(rec))+(it.b?' · '+AU.size(it.b):'')+(AU.cur.local?' · محفوظ على جهازك':' · بث من الإنترنت')+'</span></div>'+
+        '<div style="flex:1;min-width:0"><b>'+A.esc(AU.title(rec,ch,ci))+'</b>'+
+        '<span>'+A.esc(rec==='ruq'?AD.ruqya.reciter:AU.recName(rec))+((clip&&clip.d)?' · '+AU.durText(clip.d):(it.b?' · '+AU.size(it.b):''))+(AU.cur.local?' · محفوظ على جهازك':' · بث من الإنترنت')+'</span></div>'+
       '</div>'+
       '<div class="pseek"><input id="pSeek" type="range" min="0" max="100" value="0" step="0.5" aria-label="موضع التشغيل">'+
         '<div class="ptime"><span id="pCur">'+AU.durText(audio.currentTime)+'</span><span id="pTot">'+(dur?AU.durText(dur):'')+'</span></div></div>'+
@@ -320,7 +371,7 @@ AU.paintSheet=function(){
         '<button class="chip" data-act="au-prev">'+ic('prev')+' السابق</button>'+
         '<button class="chip" data-act="au-next">'+ic('next')+' التالي</button>'+
       '</div>'+
-      '<div class="pnote">'+A.esc(rec==='ruq'?AD.ruqya.note:(A.BY[ch]&&A.BY[ch].items.length>1?'تسجيل الباب كامل — فيه '+A.ar(A.BY[ch].items.length)+' أذكار.':'تسجيل الذكر منفرد.'))+'</div>'+
+      '<div class="pnote">'+A.esc(rec==='ruq'?AD.ruqya.note:(clip?'تسجيل الذكر منفرد — مش ملف الباب.':(A.BY[ch]&&A.BY[ch].items.length>1?'تسجيل الباب كامل — فيه '+A.ar(A.BY[ch].items.length)+' أذكار.':'تسجيل الذكر منفرد.')))+'</div>'+
     '</div>';
   AU.tick();
 };
@@ -349,12 +400,12 @@ document.addEventListener('click',function(e){
   else if(act==='au-open'){ AU.openSheet(); }
   else if(act==='au-rep'){ AU.repeatOne(); }
   else if(act==='au-seq'){ AU.seqToggle(); }
-  else if(act==='au-dl'&&ch!==null){ AU.download(rec,ch); }
-  else if(act==='au-del'&&ch!==null){ AU.remove(rec,ch); }
+  else if(act==='au-dl'&&ch!==null){ AU.download(rec,ch,AU.cur?AU.cur.i:null); }
+  else if(act==='au-del'&&ch!==null){ AU.remove(rec,ch,AU.cur?AU.cur.i:null); }
   else if(act==='au-wait'){ A.toast('التنزيل جاري…'); }
-  else if(act==='au-play'){ AU.play(t.getAttribute('data-rec'),+t.getAttribute('data-ch')); }
-  else if(act==='au-dlitem'){ AU.download(t.getAttribute('data-rec'),+t.getAttribute('data-ch')); }
-  else if(act==='au-delitem'){ AU.remove(t.getAttribute('data-rec'),+t.getAttribute('data-ch')); }
+  else if(act==='au-play'){ AU.play(t.getAttribute('data-rec'),+t.getAttribute('data-ch'),t.hasAttribute('data-i')?+t.getAttribute('data-i'):null); }
+  else if(act==='au-dlitem'){ AU.download(t.getAttribute('data-rec'),+t.getAttribute('data-ch'),t.hasAttribute('data-i')?+t.getAttribute('data-i'):null); }
+  else if(act==='au-delitem'){ AU.remove(t.getAttribute('data-rec'),+t.getAttribute('data-ch'),t.hasAttribute('data-i')?+t.getAttribute('data-i'):null); }
   else if(act==='au-rec'){ AU.setRec(t.getAttribute('data-id')); }
   else if(act==='au-clearall'){
     A.sheet('<h3>حذف كل التسجيلات؟</h3><p style="font-size:.8em;color:var(--muted);line-height:1.9">هيتحذف كل الصوت المنزّل من جهازك، وتقدر تنزّله تاني في أي وقت. النصوص مش هتتأثر.</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1;justify-content:center" data-act="au-cancel">إلغاء</button><button class="btn" style="flex:1;justify-content:center;background:#8a2f2f" data-act="au-clearyes">احذف</button></div>');
@@ -384,6 +435,16 @@ A.auButton=function(rec,ch,label){
   var has=AU.has(rec,ch), busy=AU.busy[KEY(rec,ch)];
   return '<button class="tool" data-act="au-play" data-rec="'+rec+'" data-ch="'+ch+'" aria-label="استماع">'+ic('play')+'<span>'+(label||'استماع')+'</span></button>';
 };
+/* أدوات الذكر الواحد: استماع وتنزيل لمقطع الذكر نفسه */
+A.auItemTools=function(rec,ch,i){
+  if(!AU.hasClip(rec,ch,i)) return '';
+  var has=AU.has(rec,ch,i), busy=AU.busy[KEY(rec,ch,i)];
+  var c=AU.clip(rec,ch,i);
+  return '<button class="tool" data-act="au-play" data-rec="'+rec+'" data-ch="'+ch+'" data-i="'+i+'">'+ic('play')+'<span>استماع للذكر'+(c&&c.d?' · '+AU.durText(c.d):'')+'</span></button>'+
+    '<button class="tool '+(has?'on':'')+'" data-act="au-'+(busy?'wait':(has?'delitem':'dlitem'))+'" data-rec="'+rec+'" data-ch="'+ch+'" data-i="'+i+'">'+ic(busy?'clock':(has?'check':'download'))+'<span>'+(busy?A.ar(busy.pct)+'٪':(has?'منزّل':'تنزيل الذكر'))+'</span></button>';
+};
+A.auItemNote=function(rec,ch,i){ return AU.reviewNote(rec,ch,i); };
+
 A.auCard=function(ch){
   var rec=AU.reciter();
   if(!AU.hasAudio(rec,ch)){
@@ -412,7 +473,7 @@ A.auCard=function(ch){
       '<button class="tool '+(has?'on':'')+'" data-act="au-'+(busy?'wait':(has?'delitem':'dlitem'))+'" data-rec="'+rec+'" data-ch="'+ch+'">'+ic(busy?'clock':(has?'check':'download'))+'<span>'+(busy?A.ar(busy.pct)+'٪':(has?'منزّل':'تنزيل للجهاز'))+'</span></button>'+
       '<button class="tool" data-act="au-open">'+ic('radio')+'<span>المشغّل</span></button>'+
     '</div>'+
-    (multi?'<div class="anote">التسجيل المتاح من المصدر بيغطي الباب كامل ('+A.ar(c.items.length)+' أذكار) — مفيش تسجيل منفصل لكل ذكر في الباب ده.</div>':'')+
+    (multi?'<div class="anote">ده تسجيل الباب كامل ('+A.ar(c.items.length)+' ذكر). الأذكار اللي لها تسجيل منفرد في المصدر لها زر استماع لوحدها في قايمة الأذكار.</div>':'')+
   '</div></div>';
 };
 
@@ -429,10 +490,11 @@ A.ROUTES.audios=function(){
     rows.push('<div class="branchhead">'+A.esc(recById(rec).name)+'<span>'+A.ar(byRec[rec].length)+'</span></div>');
     rows.push('<div class="list" style="margin:0 18px 14px">');
     byRec[rec].forEach(function(e){
+      var iv=(e.i===null||e.i===undefined)?'':' data-i="'+e.i+'"';
       rows.push('<div class="dlrow">'+
-        '<button class="dplay" data-act="au-play" data-rec="'+e.rec+'" data-ch="'+e.ch+'" aria-label="تشغيل">'+ic('play')+'</button>'+
-        '<div class="dtx"><b>'+A.esc(AU.title(e.rec,e.ch))+'</b><span>'+AU.size(e.b)+'</span></div>'+
-        '<button class="dbtn" data-act="au-delitem" data-rec="'+e.rec+'" data-ch="'+e.ch+'" aria-label="حذف">'+ic('trash')+'</button>'+
+        '<button class="dplay" data-act="au-play" data-rec="'+e.rec+'" data-ch="'+e.ch+'"'+iv+' aria-label="تشغيل">'+ic('play')+'</button>'+
+        '<div class="dtx"><b>'+A.esc(AU.title(e.rec,e.ch,e.i))+'</b><span>'+AU.size(e.b)+'</span></div>'+
+        '<button class="dbtn" data-act="au-delitem" data-rec="'+e.rec+'" data-ch="'+e.ch+'"'+iv+' aria-label="حذف">'+ic('trash')+'</button>'+
       '</div>');
     });
     rows.push('</div>');
@@ -453,7 +515,7 @@ A.ROUTES.audios=function(){
       'التسجيلات بتتحفظ على جهازك وتفضل موجودة بعد تحديث التطبيق. لو مسحت بيانات المتصفح أو مساحة الجهاز خلصت، تتحذف.'+
     '</div></div>'+
     html+
-    '<div class="footnote">الصوت من <b>IslamHouse.com</b> — حقوق المحتوى مفتوحة للنشر مع ذكر المصدر.<br>النصوص والتطبيق شغالين عادي بدون أي تسجيل.</div>'
+    '<div class="footnote">تسجيلات الأبواب من <b>IslamHouse.com</b>، ومقاطع كل ذكر على حدة من <b>hisnmuslim.com</b>، والقراءة للقارئ حمد الدريهم.<br>النصوص والتطبيق شغالين عادي بدون أي تسجيل.</div>'
   };
 };
 
