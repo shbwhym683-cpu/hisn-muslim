@@ -1,5 +1,5 @@
 /* حصن المسلم — بانر تثبيت التطبيق
-   يظهر لوحده لأول زيارة لو التطبيق مش متثبت، وفيه زرار تثبيت حقيقي على أندرويد/كروم،
+   يظهر فوق لأول زيارة لو التطبيق مش متثبت، وفيه زرار تثبيت حقيقي على أندرويد/كروم،
    وشرح خطوات على آيفون. بعد الإغلاق أو التثبيت مابيظهرش تاني (localStorage). */
 (function(){
   var A = window.A;
@@ -20,6 +20,7 @@
   var UA = navigator.userAgent || '';
   var isIOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isIOSBrowser = isIOS && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
+  var isAndroid = /Android/.test(UA);
   var deferred = null;
   var el = null;
 
@@ -29,12 +30,11 @@
     var st = document.createElement('style');
     st.id = 'instcss';
     st.textContent =
-      '.instbar{position:fixed;left:8px;right:8px;bottom:calc(var(--nav-h) + var(--safe-b) + 10px);z-index:44;max-width:520px;margin:0 auto;'+
-        'display:flex;align-items:center;gap:10px;padding:11px 10px 11px 13px;border-radius:18px;'+
-        'background:linear-gradient(160deg,#0F4433,#0A3327);color:#FBF3DF;border:1px solid rgba(217,185,120,.45);'+
-        'box-shadow:0 16px 34px -16px rgba(0,0,0,.65);animation:instin .28s ease-out}'+
-      '@keyframes instin{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}'+
-      'body.mini-on .instbar{bottom:calc(var(--nav-h) + var(--safe-b) + 84px)}'+
+      '.instbar{position:fixed;top:0;left:0;right:0;z-index:44;max-width:520px;margin:0 auto;'+
+        'display:flex;align-items:center;gap:10px;padding:10px 10px 11px 13px;border-radius:0 0 18px 18px;'+
+        'background:linear-gradient(160deg,#0F4433,#0A3327);color:#FBF3DF;border:1px solid rgba(217,185,120,.45);border-top:0;'+
+        'box-shadow:0 14px 30px -14px rgba(0,0,0,.6);animation:instin .26s ease-out}'+
+      '@keyframes instin{from{transform:translateY(-14px);opacity:0}to{transform:translateY(0);opacity:1}}'+
       '.instbar .ii{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(217,185,120,.35)}'+
       '.instbar .ii svg{width:20px;height:20px;stroke:var(--gold-2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}'+
       '.instbar .it{flex:1;min-width:0}'+
@@ -45,10 +45,14 @@
       '.instbar .ib:active{transform:scale(.96)}'+
       '.instbar .ix{flex:0 0 auto;width:26px;height:26px;border:0;border-radius:8px;background:rgba(255,255,255,.09);color:#FBF3DF;'+
         'display:grid;place-items:center;font:inherit;font-size:.9em;line-height:1}'+
-      'body.inst-on #app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 96px)}'+
-      'body.inst-on.mini-on #app{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 168px)}'+
-      'body.inst-on #toast{bottom:calc(var(--nav-h) + 100px + var(--safe-b))}';
+      'body.inst-on #app{padding-top:var(--inst-h,64px)}'+
+      'body.inst-on .topbar{top:var(--inst-h,64px)}';
     document.head.appendChild(st);
+  }
+
+  function setOffset(){
+    var h = el ? Math.round(el.getBoundingClientRect().height) : 0;
+    document.body.style.setProperty('--inst-h', h + 'px');
   }
 
   /* ---------- البانر ---------- */
@@ -56,6 +60,7 @@
     if(el && el.parentNode) el.parentNode.removeChild(el);
     el = null;
     document.body.classList.remove('inst-on');
+    document.body.style.removeProperty('--inst-h');
   }
   function dismiss(){
     LS.set('off');
@@ -66,8 +71,9 @@
     if(el) return;
     if(isStandalone()) return;
     if(LS.get() === 'off') return;
-    if(!deferred && !isIOSBrowser) return;
+    if(!deferred && !isIOSBrowser && !isAndroid) return;
     injectCSS();
+    var canPrompt = !!deferred;
     el = document.createElement('div');
     el.className = 'instbar';
     el.setAttribute('role','region');
@@ -75,11 +81,15 @@
     el.innerHTML =
       '<span class="ii">'+A.ico('download')+'</span>'+
       '<div class="it"><b>ثبّت «حصن المسلم» على شاشتك</b>'+
-        '<span>'+(deferred ? 'يفتح بضغطة، ويشتغل من غير إنترنت' : 'من سفاري: مشاركة ← إضافة إلى الشاشة الرئيسية')+'</span></div>'+
-      '<button class="ib" type="button" data-inst="go">'+(deferred ? 'تثبيت' : 'إزاي أثبّت')+'</button>'+
+        '<span>'+(canPrompt ? 'يفتح بضغطة، ويشتغل من غير إنترنت'
+          : (isIOSBrowser ? 'من سفاري: مشاركة ← إضافة إلى الشاشة الرئيسية'
+                          : 'من قائمة المتصفح ⋮ اختَر «تثبيت التطبيق»'))+'</span></div>'+
+      '<button class="ib" type="button" data-inst="go">'+(canPrompt ? 'تثبيت' : 'إزاي أثبّت')+'</button>'+
       '<button class="ix" type="button" data-inst="x" aria-label="إغلاق">✕</button>';
     document.body.appendChild(el);
     document.body.classList.add('inst-on');
+    setOffset();
+    window.addEventListener('resize', setOffset);
   }
 
   function install(){
@@ -87,14 +97,11 @@
     if(ev && typeof ev.prompt === 'function'){
       deferred = null; A.deferredPrompt = null;
       try{ ev.prompt(); }catch(e){}
-      var done = function(){
-        try{
-          ev.userChoice.then(function(r){
-            if(r && r.outcome === 'accepted'){ LS.set('off'); hide(); }
-          }).catch(function(){});
-        }catch(e){}
-      };
-      done();
+      try{
+        ev.userChoice.then(function(r){
+          if(r && r.outcome === 'accepted'){ LS.set('off'); hide(); }
+        }).catch(function(){});
+      }catch(e){}
       return;
     }
     deferred = null; A.deferredPrompt = null;
@@ -117,9 +124,8 @@
   });
   window.addEventListener('appinstalled', function(){ LS.set('off'); hide(); });
 
-  /* آيفون: مفيش beforeinstallprompt، فنعرض بعد ثانية ونص */
-  if(isIOSBrowser) setTimeout(show, 1500);
+  /* آيفون وأندرويد من غير prompt: نعرض بعد ثانية ونص */
+  if(isIOSBrowser || isAndroid) setTimeout(show, 1500);
 
-  /* لو التطبيق اتفتح من الشاشة الرئيسية بعد ما كان ظاهر */
   window.addEventListener('load', function(){ if(isStandalone()) hide(); });
 })();
