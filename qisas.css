@@ -248,3 +248,7 @@
 .qs-had-m > div{display:flex;gap:10px;font-size:.7em;line-height:1.7;padding:8px 10px;border-radius:10px;background:#F4EFE1}
 .qs-had-m b{flex:0 0 58px;color:#0B3B2E}
 .qs-had-m span{flex:1;color:#3C4A42}
+
+/* اقتباس قرآني داخل السرد */
+.qs-q{font-family:QuranX,AmiriX,serif;color:#F3E3BE;font-size:1.1em;line-height:2.1;padding:0 1px}
+.qs-ayah-sheet .qs-an{font-size:.52em;min-width:2.2em;height:2.2em}

@@ -208,8 +208,11 @@
     if(order.length === 1){
       return 'سورة ' + surahName(order[0]) + ' ' + numsLabel(byS[order[0]]);
     }
+    if(order.length <= 3){
+      return order.map(function(s){ return 'سورة ' + surahName(s) + ' ' + numsLabel(byS[s]); }).join(' · ');
+    }
     var first = order[0];
-    return 'سورة ' + surahName(first) + ' ' + numsLabel(byS[first]) + ' · و' + ar(order.length - 1) + ' سور أخرى';
+    return 'سورة ' + surahName(first) + ' ' + numsLabel(byS[first]) + ' · و' + ar(order.length - 1) + ' سورة أخرى';
   }
 
   function storyBody(p){
@@ -225,7 +228,7 @@
     p.story.forEach(function(c, i){
       out += '<section class="qs-chap" id="qch-' + i + '" data-ch="' + i + '">';
       out += '<div class="qs-chap-h"><span class="qs-chap-n"><i>' + ar(i+1) + '</i></span><h3>' + A.esc(c.t) + '</h3></div>';
-      out += '<div class="qs-chap-tx">' + (c.txt || []).map(function(t){ return '<p class="qs-para">' + A.esc(t) + '</p>'; }).join('') + '</div>';
+      out += '<div class="qs-chap-tx">' + (c.txt || []).map(function(t){ return '<p class="qs-para">' + A.esc(t).replace(/\uFD3F([^\uFD3E]*)\uFD3E/g, '<span class="qs-q">\uFD3F$1\uFD3E</span>') + '</p>'; }).join('') + '</div>';
       if(c.src) out += '<div class="qs-src">' + ico('book') + '<span>المصدر: ' + A.esc(c.src) + '</span></div>';
       if(c.ay && c.ay.length){
         out += '<button class="qs-ev" data-act="qs-ev" data-ch="' + i + '">' +
