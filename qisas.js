@@ -13,12 +13,13 @@
   }
   function prog(id){
     var p = store()[id];
-    return { pct: p && p.pct ? p.pct : 0, done: !!(p && p.done) };
+    return { pct: p && p.pct ? p.pct : 0, done: !!(p && p.done), ch: (p && typeof p.ch === 'number') ? p.ch : null };
   }
   function setProg(id, pct, done){
     var s = store();
     var cur = s[id] || {pct:0, done:false};
     s[id] = { pct: Math.max(cur.pct || 0, Math.min(100, Math.round(pct))), done: !!(cur.done || done), at: Date.now() };
+    if(typeof cur.ch === 'number') s[id].ch = cur.ch;
     A.save();
   }
   A.qsProg = prog;
@@ -96,6 +97,15 @@
         var hay = qn(p.name + ' ' + p.role + ' ' + p.line + ' ' + p.hon);
         var hit = hay.indexOf(nq) > -1;
         if(!hit){
+          if(!hit && p.story){
+            for(var c=0; c<p.story.length && !hit; c++){
+              if(qn(p.story[c].t).indexOf(nq) > -1) hit = true;
+              else {
+                for(var q=0; q<(p.story[c].txt||[]).length && !hit; q++) if(qn(p.story[c].txt[q]).indexOf(nq) > -1) hit = true;
+                for(var k2=0; k2<p.story[c].ay.length && !hit; k2++) if(qn(p.story[c].ay[k2].t).indexOf(nq) > -1) hit = true;
+              }
+            }
+          }
           for(var s=0; s<p.secs.length && !hit; s++){
             if(qn(p.secs[s].title).indexOf(nq) > -1) hit = true;
             else {
@@ -159,13 +169,9 @@
     return {top: top, html: html};
   };
 
-  /* ---------- قارئ القصة ---------- */
-  A.ROUTES.qstory = function(args){
-    var p = byId(args[0]);
-    if(!p) return null;
-    var i = idxOf(p.id);
-    var pr = prog(p.id);
 
+  /* ---------- سرد القصة: فصول + دليل منبثق ---------- */
+  function ayahBody(p){
     var body = '';
     p.secs.forEach(function(sec, si){
       body += '<section class="qs-sec" data-sec="' + si + '">';
@@ -181,6 +187,138 @@
       body += '<div class="qs-sec-end"><i></i><span class="ln"></span><i></i></div>';
       body += '</section>';
     });
+    return body;
+  }
+
+  function numsLabel(nums){
+    var a = nums.slice().sort(function(x,y){ return x-y; });
+    if(a.length === 1) return ar(a[0]);
+    var seq = true;
+    for(var i=1;i<a.length;i++) if(a[i] !== a[i-1]+1){ seq = false; break; }
+    if(seq) return ar(a[0]) + '–' + ar(a[a.length-1]);
+    return a.map(function(n){ return ar(n); }).join('، ');
+  }
+
+  function evLabel(ay){
+    var order = [], byS = {};
+    ay.forEach(function(a){
+      if(!byS[a.s]){ byS[a.s] = []; order.push(a.s); }
+      byS[a.s].push(a.a);
+    });
+    if(order.length === 1){
+      return 'سورة ' + surahName(order[0]) + ' ' + numsLabel(byS[order[0]]);
+    }
+    var first = order[0];
+    return 'سورة ' + surahName(first) + ' ' + numsLabel(byS[first]) + ' · و' + ar(order.length - 1) + ' سور أخرى';
+  }
+
+  function storyBody(p){
+    var out = '';
+    out += '<div class="qs-idx">' +
+      '<button class="qs-idx-h" data-act="qs-idx">' + ico('book') + '<span>فهرس المواقف</span><b>' + ar(p.story.length) + ' موقف</b>' + ico('chevron') + '</button>' +
+      '<div class="qs-idx-b" id="qsIdxB">' +
+        p.story.map(function(c, i){
+          return '<button class="qs-idx-i" data-act="qs-jump" data-ch="' + i + '"><i>' + ar(i+1) + '</i><span>' + A.esc(c.t) + '</span></button>';
+        }).join('') +
+      '</div></div>';
+
+    p.story.forEach(function(c, i){
+      out += '<section class="qs-chap" id="qch-' + i + '" data-ch="' + i + '">';
+      out += '<div class="qs-chap-h"><span class="qs-chap-n"><i>' + ar(i+1) + '</i></span><h3>' + A.esc(c.t) + '</h3></div>';
+      out += '<div class="qs-chap-tx">' + (c.txt || []).map(function(t){ return '<p class="qs-para">' + A.esc(t) + '</p>'; }).join('') + '</div>';
+      if(c.src) out += '<div class="qs-src">' + ico('book') + '<span>المصدر: ' + A.esc(c.src) + '</span></div>';
+      if(c.ay && c.ay.length){
+        out += '<button class="qs-ev" data-act="qs-ev" data-ch="' + i + '">' +
+          '<span class="qs-ev-ic">' + ico('book') + '</span>' +
+          '<span class="qs-ev-tx"><b>الدليل من القرآن الكريم</b><i>' + A.esc(evLabel(c.ay)) + '</i></span>' +
+          '<span class="qs-ev-n">' + ar(c.ay.length) + ' آية</span>' +
+          '<span class="qs-ev-go">' + ico('chevron') + '</span>' +
+        '</button>';
+      }
+      (c.hd || []).forEach(function(h, hi){
+        out += '<button class="qs-ev qs-ev-had" data-act="qs-had" data-ch="' + i + '" data-hd="' + hi + '">' +
+          '<span class="qs-ev-ic">' + ico('star') + '</span>' +
+          '<span class="qs-ev-tx"><b>الدليل من السنة النبوية</b><i>' + A.esc(h.book) + ' · ' + A.esc(h.ref) + '</i></span>' +
+          '<span class="qs-ev-go">' + ico('chevron') + '</span>' +
+        '</button>';
+      });
+      out += '<div class="qs-cnav">' +
+        (i > 0 ? '<button data-act="qs-jump" data-ch="' + (i-1) + '">' + ico('back') + '<span>الموقف السابق</span></button>' : '<span></span>') +
+        (i < p.story.length-1 ? '<button data-act="qs-jump" data-ch="' + (i+1) + '"><span>الموقف التالي</span>' + ico('chevron') + '</button>' : '<span></span>') +
+      '</div>';
+      out += '</section>';
+    });
+
+    if(p.lessons && p.lessons.length){
+      out += '<section class="qs-chap qs-lessons" id="qch-lessons">' +
+        '<div class="qs-chap-h"><span class="qs-chap-n">' + ico('spark') + '</span><h3>دروس وعبر</h3></div>' +
+        '<div class="qs-chap-tx">' + p.lessons.map(function(t){ return '<p class="qs-para qs-less">' + A.esc(t) + '</p>'; }).join('') + '</div>' +
+      '</section>';
+    }
+    return out;
+  }
+
+  function openEvidence(p, ci){
+    var c = p.story[ci];
+    if(!c) return;
+    var groups = [], byS = {};
+    c.ay.forEach(function(a){
+      if(!byS[a.s]){ byS[a.s] = []; groups.push(a.s); }
+      byS[a.s].push(a);
+    });
+    var html = '<div class="qs-sheet">' +
+      '<div class="qs-sheet-h"><span class="qs-sheet-ic">' + ico('book') + '</span>' +
+        '<div><b>الدليل من القرآن الكريم</b><span>' + A.esc(c.t) + '</span></div>' +
+        '<button class="qs-sheet-x" data-act="qs-close" aria-label="قفل">' + ico('close') + '</button></div>' +
+      '<div class="qs-sheet-b">';
+    groups.forEach(function(s){
+      html += '<div class="qs-sheet-s">سورة ' + A.esc(surahName(s)) + ' · ' + A.esc(surahType(s)) + '</div>';
+      byS[s].forEach(function(a){
+        html += '<p class="qs-ayah qs-ayah-sheet">' + A.esc(a.t) + '<span class="qs-an">' + ar(a.a) + '</span></p>';
+      });
+    });
+    if(c.why) html += '<div class="qs-why"><b>وجه الدلالة</b><span>' + A.esc(c.why) + '</span></div>';
+    if(c.src) html += '<div class="qs-sheet-src">المصدر: ' + A.esc(c.src) + '</div>';
+    html += '<button class="qs-sheet-btn" data-act="qs-close">قفل</button></div></div>';
+    A.sheet(html);
+  }
+
+  function openHadith(p, ci, hi){
+    var c = p.story[ci], h = c && c.hd && c.hd[hi];
+    if(!h) return;
+    var html = '<div class="qs-sheet">' +
+      '<div class="qs-sheet-h"><span class="qs-sheet-ic">' + ico('star') + '</span>' +
+        '<div><b>الدليل من السنة النبوية</b><span>' + A.esc(c.t) + '</span></div>' +
+        '<button class="qs-sheet-x" data-act="qs-close" aria-label="قفل">' + ico('close') + '</button></div>' +
+      '<div class="qs-sheet-b">' +
+        '<p class="qs-had-tx">«' + A.esc(h.txt) + '»</p>' +
+        '<div class="qs-had-m">' +
+          '<div><b>الراوي</b><span>' + A.esc(h.narr) + '</span></div>' +
+          '<div><b>الكتاب</b><span>' + A.esc(h.book) + '</span></div>' +
+          '<div><b>الموضع</b><span>' + A.esc(h.ref) + '</span></div>' +
+          (h.grade ? '<div><b>الدرجة</b><span>' + A.esc(h.grade) + '</span></div>' : '') +
+        '</div>' +
+        '<button class="qs-sheet-btn" data-act="qs-close">قفل</button>' +
+      '</div></div>';
+    A.sheet(html);
+  }
+
+  function jumpTo(ci){
+    var el = document.getElementById('qch-' + ci);
+    if(!el) return;
+    var y = el.getBoundingClientRect().top + window.scrollY - 66;
+    window.scrollTo({top: y, behavior: 'smooth'});
+  }
+
+  /* ---------- قارئ القصة ---------- */
+  A.ROUTES.qstory = function(args){
+    var p = byId(args[0]);
+    if(!p) return null;
+    A.qsCur = p;
+    var i = idxOf(p.id);
+    var pr = prog(p.id);
+
+    var body = p.story ? storyBody(p) : ayahBody(p);
 
     var prev = i > 0 ? Q.prophets[i - 1] : null;
     var next = i < Q.prophets.length - 1 ? Q.prophets[i + 1] : null;
@@ -192,18 +330,23 @@
           '<h2>' + A.esc(p.name) + '<span class="qs-hon">' + A.esc(p.hon) + '</span></h2>' +
           '<div class="qs-role">' + A.esc(p.role) + '</div>' +
           '<p>' + A.esc(p.line) + '</p>' +
-          '<div class="qs-sh-meta"><span><b>' + ar(p.ayahCount) + '</b> آية</span><span><b>' + ar(p.secs.length) + '</b> موقف</span><span>قراءة <b>' + ar(readMin(p)) + '</b> دقيقة</span></div>' +
+          '<div class="qs-sh-meta"><span><b>' + ar(p.story ? p.story.length : p.secs.length) + '</b> موقف</span><span><b>' + ar(p.ayahCount) + '</b> آية</span><span>قراءة <b>' + ar(readMin(p)) + '</b> دقيقة</span></div>' +
         '</div>' +
       '</section>' +
       '<div class="qs-progress" id="qsProg"><i id="qsProgBar" style="width:' + (pr.pct || 0) + '%"></i></div>' +
+      (p.story && pr.ch ? '<div class="qs-resume"><button data-act="qs-jump" data-ch="' + pr.ch + '">' + ico('bookmark') + '<span>كمّل من: ' + A.esc(p.story[pr.ch] ? p.story[pr.ch].t : '') + '</span>' + ico('chevron') + '</button></div>' : '') +
       '<div class="qs-body" id="qsBody">' + body + '</div>' +
       '<div class="qs-actions">' +
         '<button class="qs-btn ' + (pr.done ? '' : 'gold') + '" data-act="qs-done" data-id="' + p.id + '">' + ico('check') + (pr.done ? 'تمت القراءة ✓' : 'تمت القراءة') + '</button>' +
         '<button class="qs-btn" data-act="qs-share" data-id="' + p.id + '">' + ico('share') + ' مشاركة</button>' +
       '</div>' +
       '<div class="qs-foot" style="margin-top:6px">' +
-        '<b>تنبيه:</b> القصة معروضة بآيات القرآن الكريم وحدها، بترتيب المواقف، من غير أي تفاصيل من غير مصدر. ' +
-        'الخلفية رسم رمزي للبيئة (طبيعة أو عمارة) ومفيش فيها أي تصوير لنبي أو مَلَك.<br>' +
+        (p.story
+          ? '<b>المصادر:</b> الشرح مكتوب من كتب التفسير المعتمدة (تفسير ابن كثير، تفسير السعدي، جامع البيان للطبري) وكل موقف مذكور مصدره تحته. ' +
+            'الآيات هي الدليل، وتفتح من زر «الدليل من القرآن الكريم» تحت كل موقف. الأحاديث من الصحيحين مع التخريج. ' +
+            'مفيش تفاصيل من غير مصدر، ومفيش تصوير لنبي أو مَلَك.'
+          : '<b>تنبيه:</b> القصة معروضة بآيات القرآن الكريم وحدها، بترتيب المواقف، من غير أي تفاصيل من غير مصدر. ' +
+            'الخلفية رسم رمزي للبيئة (طبيعة أو عمارة) ومفيش فيها أي تصوير لنبي أو مَلَك.') + '<br>' +
         '<b>الرسم العثماني:</b> ' + A.esc(Q.meta.source) +
       '</div>' +
       '<div class="qs-nav">' +
@@ -233,6 +376,7 @@
     if(!body) return;
     var base = prog(id).pct || 0;
     var max = base;
+    var curCh = -1;
     _scrollHandler = function(){
       var top = body.getBoundingClientRect().top + window.scrollY;
       var h = body.offsetHeight;
@@ -242,9 +386,17 @@
       if(pct > max) max = pct;
       if(bar) bar.style.width = Math.round(max) + '%';
       var now = Date.now();
+      var secs = body.querySelectorAll('.qs-chap[data-ch]');
+      var cur = -1;
+      for(var i=0;i<secs.length;i++){
+        var r = secs[i].getBoundingClientRect();
+        if(r.top <= 120) cur = +secs[i].getAttribute('data-ch');
+      }
+      if(cur >= 0 && cur !== curCh) curCh = cur;
       if(now - _lastSave > 1200){
         _lastSave = now;
         setProg(id, max, max >= 96);
+        if(cur >= 0){ var st = store(); if(st[id]){ st[id].ch = cur; A.save(); } }
       }
     };
     window.addEventListener('scroll', _scrollHandler, {passive:true});
@@ -264,6 +416,22 @@
       return;
     }
     var act = t.getAttribute('data-act');
+    if(act === 'qs-ev'){
+      if(A.qsCur && A.qsCur.story) openEvidence(A.qsCur, +t.getAttribute('data-ch'));
+      return;
+    }
+    if(act === 'qs-had'){
+      if(A.qsCur && A.qsCur.story) openHadith(A.qsCur, +t.getAttribute('data-ch'), +t.getAttribute('data-hd'));
+      return;
+    }
+    if(act === 'qs-close'){ A.closeSheet(); return; }
+    if(act === 'qs-jump'){ jumpTo(+t.getAttribute('data-ch')); return; }
+    if(act === 'qs-idx'){
+      var b = document.getElementById('qsIdxB');
+      if(b) b.classList.toggle('on');
+      t.classList.toggle('on');
+      return;
+    }
     if(act === 'qs-done'){
       var id = t.getAttribute('data-id');
       setProg(id, 100, true);
