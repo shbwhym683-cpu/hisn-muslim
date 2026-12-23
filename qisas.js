@@ -33,6 +33,7 @@
     for(var i=0;i<Q.prophets.length;i++) if(Q.prophets[i].id===id) return i;
     return -1;
   }
+  function qn(t){ return A.nz(String(t||'').replace(/\u0671/g,'ا')); }
   function readMin(p){ return Math.max(1, Math.round(p.ayahCount * 4 / 60)); }
   function surahName(n){
     var s = Q.surahs[String(n)];
@@ -85,21 +86,21 @@
 
   function filtered(q, f){
     var out = [];
-    var nq = q ? A.nz(q) : '';
+    var nq = q ? qn(q) : '';
     Q.prophets.forEach(function(p, i){
       var pr = prog(p.id);
       if(f === 'todo' && (pr.done || pr.pct > 0)) return;
       if(f === 'reading' && !(pr.pct > 0 && !pr.done)) return;
       if(f === 'done' && !pr.done) return;
       if(nq){
-        var hay = A.nz(p.name + ' ' + p.role + ' ' + p.line + ' ' + p.hon);
+        var hay = qn(p.name + ' ' + p.role + ' ' + p.line + ' ' + p.hon);
         var hit = hay.indexOf(nq) > -1;
         if(!hit){
           for(var s=0; s<p.secs.length && !hit; s++){
-            if(A.nz(p.secs[s].title).indexOf(nq) > -1) hit = true;
+            if(qn(p.secs[s].title).indexOf(nq) > -1) hit = true;
             else {
               for(var k=0;k<p.secs[s].ayahs.length && !hit;k++){
-                if(A.nz(p.secs[s].ayahs[k].t).indexOf(nq) > -1) hit = true;
+                if(qn(p.secs[s].ayahs[k].t).indexOf(nq) > -1) hit = true;
               }
             }
           }
@@ -120,6 +121,8 @@
   /* ---------- شاشة القسم ---------- */
   A.ROUTES.qisas = function(){
     var done = A.qsDone();
+    var scenes = 0;
+    Q.prophets.forEach(function(p){ scenes += p.secs.length; });
     var html =
       '<section class="qs-hero"><div class="qs-hero-in">' +
         '<div class="qs-hero-ic"><img src="qisas/qisas-icon.svg" alt="قصص الأنبياء" width="72" height="72" decoding="async"></div>' +
@@ -129,7 +132,7 @@
         '<div class="qs-stats">' +
           '<div><b>' + ar(Q.meta.count) + '</b><span>نبي</span></div>' +
           '<div><b>' + ar(Q.meta.ayahTotal) + '</b><span>آية</span></div>' +
-          '<div><b>' + ar(done) + '</b><span>قصة أكملتها</span></div>' +
+          '<div><b>' + ar(scenes) + '</b><span>موقف</span></div>' +
         '</div>' +
       '</div></section>' +
       '<div class="qs-tools">' +
