@@ -1,5 +1,5 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v26';
+var CACHE = 'hisn-v27';
 var ASSETS = [
   './',
   'index.html',
