@@ -8,7 +8,7 @@ A.ROUTES.library = function(){
   }).join('');
   return {top:A.topPage('مكتبة الأذكار','٩ أقسام · '+ar(A.CH.length)+' باب'), html:
     '<div class="searchbar">'+ico('search')+'<input id="libq" type="search" placeholder="ابحث باسم الذكر أو الباب…" aria-label="بحث في المكتبة"></div>'+
-    '<div class="wrap" style="margin-top:12px"><button class="jb-banner" data-go="jibal"><span class="jb-bn-ic">'+ico('star')+'</span><span class="jb-bn-tx"><b>جبال الحسنات</b><span>أذكارٌ وأحاديث بأجورها الثابتة في الصحيح</span></span><span class="jb-bn-go">'+ico('chevron')+'</span></button></div>'+
+    '<div class="wrap" style="margin-top:12px"><button class="qs-entry" data-go="qisas" style="margin-bottom:12px"><span class="qs-e-top"><span class="qs-e-ic"><img src="qisas/qisas-icon.svg" alt="" width="44" height="44" decoding="async"></span><span class="qs-e-tx"><b>قصص الأنبياء</b><span>رحلة إيمانية بين آيات القرآن الكريم</span></span></span><span class="qs-e-stats"><span>'+ar(A.QISAS?A.QISAS.meta.count:19)+' نبي</span><i></i><span>آيات بمصادرها</span></span></button><button class="jb-banner" data-go="jibal"><span class="jb-bn-ic">'+ico('star')+'</span><span class="jb-bn-tx"><b>جبال الحسنات</b><span>أذكارٌ وأحاديث بأجورها الثابتة في الصحيح</span></span><span class="jb-bn-go">'+ico('chevron')+'</span></button></div>'+
     '<div class="sec-title" style="margin:14px 18px 10px"><span>الأقسام</span><span class="ln"></span></div>'+
     '<div class="list" id="liblist">'+rows+'</div>'+
     '<div id="libresults"></div>'+

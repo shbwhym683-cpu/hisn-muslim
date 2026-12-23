@@ -1,0 +1,162 @@
+/* قصص الأنبياء — هوية بصرية مستقلة داخل حصن المسلم
+   زمردي غامق + ذهبي عتيق + عاجي، هندسة إسلامية، وضوء رمزي. */
+
+#app.qs-mode{
+  background:#04120E;
+  --qs-bg:#04120E;
+  --qs-bg-2:#071F18;
+  --qs-ink:#F4EBD7;
+  --qs-ink-2:#C9BFA6;
+  --qs-gold:#D9B978;
+  --qs-gold-2:#F0DCAE;
+  --qs-line:rgba(217,185,120,.22);
+}
+#app.qs-mode .topbar{background:linear-gradient(180deg,#04120E 70%,rgba(4,18,14,0));backdrop-filter:blur(8px)}
+#app.qs-mode .topbar .brand h1{color:var(--qs-ink)}
+#app.qs-mode .topbar .brand .tag{color:rgba(201,191,166,.8)}
+#app.qs-mode .iconbtn{background:rgba(217,185,120,.08);border-color:rgba(217,185,120,.28);color:var(--qs-gold-2)}
+#app.qs-mode .tabbar{background:#061A13;border-top-color:rgba(217,185,120,.16)}
+#app.qs-mode .tabbar .tab{color:rgba(201,191,166,.6)}
+#app.qs-mode .tabbar .tab.on{color:var(--qs-gold-2)}
+
+/* ---------- مدخل القسم في الرئيسية ---------- */
+.qs-entry{
+  display:block;width:100%;position:relative;overflow:hidden;text-align:right;
+  border-radius:22px;padding:16px;border:1px solid rgba(217,185,120,.42);
+  background:
+    radial-gradient(120% 120% at 88% 8%,rgba(217,185,120,.22),transparent 58%),
+    linear-gradient(150deg,#0B3B2E,#12513D 52%,#072A1F);
+  box-shadow:0 18px 40px -22px rgba(6,40,29,.95),inset 0 1px 0 rgba(255,255,255,.06);
+  color:#F6EFDF;
+}
+.qs-entry::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:58px 58px;opacity:.13;pointer-events:none}
+.qs-entry::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(3,16,12,.55));pointer-events:none}
+.qs-e-top{position:relative;display:flex;align-items:center;gap:12px;z-index:1}
+.qs-e-ic{width:56px;height:56px;flex:0 0 auto;border-radius:16px;background:rgba(6,32,24,.55);border:1px solid rgba(217,185,120,.4);display:grid;place-items:center;box-shadow:0 8px 20px -12px rgba(0,0,0,.9)}
+.qs-e-ic img{width:44px;height:44px;display:block}
+.qs-e-tx{flex:1;min-width:0}
+.qs-e-tx b{display:block;font-family:AmiriX,serif;font-size:1.34em;font-weight:700;letter-spacing:.2px}
+.qs-e-tx span{display:block;font-size:.7em;opacity:.82;margin-top:2px;line-height:1.7}
+.qs-e-badge{position:relative;z-index:1;font-size:.6em;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(217,185,120,.2);border:1px solid rgba(217,185,120,.5);color:#F6E7C4;align-self:flex-start}
+.qs-e-stats{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.64em;opacity:.85;flex-wrap:wrap}
+.qs-e-stats i{width:3px;height:3px;border-radius:50%;background:var(--gold-2);opacity:.8}
+.qs-e-cta{position:relative;z-index:1;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px;border-radius:13px;background:linear-gradient(180deg,#F0DCAE,#D9B978);color:#0A2A20;font-weight:700;font-size:.8em}
+.qs-e-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+/* ---------- شاشة القسم ---------- */
+.qs-hero{position:relative;overflow:hidden;margin:0 0 4px;padding:26px 20px 22px;
+  background:
+    radial-gradient(90% 70% at 50% 0%,rgba(217,185,120,.20),transparent 62%),
+    linear-gradient(175deg,#0A3025,#0B3B2E 45%,#04150F);
+  border-bottom:1px solid rgba(217,185,120,.18)}
+.qs-hero::before{content:"";position:absolute;inset:0;background-image:var(--pat);background-size:64px 64px;opacity:.14}
+.qs-hero::after{content:"";position:absolute;left:-40px;right:-40px;bottom:-70px;height:150px;
+  background:radial-gradient(50% 100% at 50% 0%,rgba(217,185,120,.16),transparent 70%)}
+.qs-hero-in{position:relative;text-align:center;animation:qsIn .55s ease both}
+.qs-hero-ic{width:92px;height:92px;margin:0 auto 12px;border-radius:26px;display:grid;place-items:center;
+  background:linear-gradient(160deg,rgba(11,59,46,.9),rgba(4,21,15,.95));
+  border:1px solid rgba(217,185,120,.45);box-shadow:0 22px 44px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07)}
+.qs-hero-ic img{width:72px;height:72px;display:block}
+.qs-hero h2{font-family:AmiriX,serif;font-size:1.9em;font-weight:700;color:#F7EFDC;letter-spacing:.4px;line-height:1.3}
+.qs-hero p{font-size:.76em;color:rgba(217,199,166,.9);margin-top:6px;line-height:1.9}
+.qs-hero .qs-hr{width:96px;height:1px;margin:14px auto 12px;background:linear-gradient(90deg,transparent,rgba(217,185,120,.75),transparent);position:relative}
+.qs-hero .qs-hr::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:var(--gold-2);opacity:.85}
+.qs-stats{display:flex;justify-content:center;gap:18px;font-size:.66em;color:rgba(217,199,166,.82)}
+.qs-stats b{display:block;font-size:1.55em;color:#F3E3BE;font-family:CairoX,sans-serif;font-weight:700}
+.qs-stats span{display:block;margin-top:1px;opacity:.85}
+
+.qs-tools{padding:14px 18px 4px;display:flex;gap:10px;align-items:center}
+.qs-search{flex:1;display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(217,185,120,.22);color:#E9DFC6}
+.qs-search svg{width:17px;height:17px;stroke:var(--qs-gold);fill:none;stroke-width:1.8;flex:0 0 auto}
+.qs-search input{flex:1;min-width:0;background:none;border:0;color:#F4EBD7;font:inherit;font-size:.82em;outline:none}
+.qs-search input::placeholder{color:rgba(201,191,166,.55)}
+.qs-chips{display:flex;gap:8px;padding:12px 18px 4px;overflow-x:auto;scrollbar-width:none}
+.qs-chips::-webkit-scrollbar{display:none}
+.qs-chip{flex:0 0 auto;font-size:.7em;padding:7px 13px;border-radius:999px;border:1px solid rgba(217,185,120,.24);
+  color:rgba(233,223,198,.8);background:rgba(255,255,255,.03)}
+.qs-chip.on{background:linear-gradient(180deg,rgba(240,220,174,.95),rgba(217,185,120,.95));color:#0A2A20;font-weight:700;border-color:transparent}
+
+/* ---------- كروت الأنبياء ---------- */
+.qs-grid{display:flex;flex-direction:column;gap:14px;padding:14px 18px 26px}
+.qs-card{position:relative;display:block;width:100%;text-align:right;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(217,185,120,.3);box-shadow:0 16px 34px -22px rgba(0,0,0,.95);
+  animation:qsCard .5s ease both}
+.qs-card:active{transform:scale(.988)}
+.qs-card .qs-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02);transition:transform .5s ease}
+.qs-card:active .qs-bg{transform:scale(1.06)}
+.qs-card .qs-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,14,.12) 0%,rgba(4,18,14,.5) 46%,rgba(3,14,11,.94) 100%)}
+.qs-card .qs-in{position:relative;padding:14px 15px 14px;min-height:176px;display:flex;flex-direction:column;justify-content:flex-end}
+.qs-card .qs-num{position:absolute;top:12px;left:14px;font-size:.62em;color:rgba(240,220,174,.85);
+  background:rgba(4,18,14,.5);border:1px solid rgba(217,185,120,.3);padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.qs-card .qs-name{font-family:AmiriX,serif;font-size:1.62em;font-weight:700;color:#FFF9E9;line-height:1.25;
+  text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.qs-card .qs-name small,.qs-hon{font-family:AmiriX,serif;font-size:.4em;font-weight:500;color:rgba(240,220,174,.92);margin-inline-start:6px}
+.qs-card .qs-line{font-size:.7em;color:rgba(233,223,198,.9);line-height:1.8;margin-top:5px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qs-card .qs-meta{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.qs-tag{font-size:.6em;padding:3px 8px;border-radius:999px;background:rgba(217,185,120,.16);
+  border:1px solid rgba(217,185,120,.34);color:#F0DCAE}
+.qs-prog{flex:1;min-width:70px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.qs-prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#D9B978,#F4E3B8);transition:width .4s ease}
+.qs-read{display:flex;align-items:center;gap:5px;font-size:.68em;font-weight:700;color:#0A2A20;
+  background:linear-gradient(180deg,#F0DCAE,#D9B978);padding:7px 12px;border-radius:11px}
+.qs-read svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4}
+.qs-done{display:flex;align-items:center;gap:5px;font-size:.64em;color:#F0DCAE}
+.qs-done svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4}
+
+/* ---------- صفحة القصة ---------- */
+.qs-story-hero{position:relative;overflow:hidden;padding:0 0 16px}
+.qs-sh-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.qs-sh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,14,.35),rgba(4,18,14,.72) 55%,#04120E)}
+.qs-sh-in{position:relative;padding:22px 20px 0;text-align:center}
+.qs-sh-in h2{font-family:AmiriX,serif;font-size:1.85em;color:#FFF9E9;font-weight:700;text-shadow:0 3px 18px rgba(0,0,0,.7)}
+.qs-sh-in .qs-hon{font-family:CairoX,sans-serif;font-size:.44em;color:#F0DCAE;margin-inline-start:6px}
+.qs-sh-in .qs-role{display:inline-block;margin-top:8px;font-size:.66em;padding:4px 11px;border-radius:999px;
+  background:rgba(217,185,120,.18);border:1px solid rgba(217,185,120,.4);color:#F6E7C4}
+.qs-sh-in p{font-size:.72em;color:rgba(233,223,198,.88);margin-top:10px;line-height:1.9}
+.qs-sh-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:.62em;color:rgba(217,199,166,.85)}
+.qs-sh-meta b{color:#F3E3BE}
+
+.qs-progress{position:sticky;top:0;z-index:5;height:3px;background:rgba(255,255,255,.1)}
+.qs-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B98F3E,#F0DCAE);transition:width .15s linear}
+
+.qs-body{padding:6px 18px 8px}
+.qs-sec{margin-top:20px;animation:qsIn .5s ease both}
+.qs-sec-h{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.qs-sec-h span{font-size:.78em;font-weight:700;color:#F0DCAE;letter-spacing:.2px}
+.qs-sec-h .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(217,185,120,.5),transparent)}
+.qs-sec-h .dot{width:6px;height:6px;transform:rotate(45deg);background:var(--qs-gold);opacity:.85}
+.qs-surah{display:inline-flex;align-items:center;gap:7px;margin:2px 0 10px;padding:5px 11px;border-radius:10px;
+  background:rgba(217,185,120,.1);border:1px solid rgba(217,185,120,.28);font-size:.64em;color:#F0DCAE}
+.qs-surah::before,.qs-surah::after{content:"";width:4px;height:4px;transform:rotate(45deg);background:rgba(217,185,120,.7)}
+.qs-ayah{font-family:QuranX,AmiriX,serif;font-size:1.18em;line-height:2.4;color:#F7F1E1;margin:0 0 2px;
+  text-align:center;letter-spacing:0;word-spacing:-.09em}
+.qs-an{display:inline-grid;place-items:center;min-width:1.8em;height:1.8em;margin:0 2px;vertical-align:middle;
+  font-family:CairoX,sans-serif;font-size:.46em;color:#0A2A20;background:linear-gradient(180deg,#F0DCAE,#D9B978);
+  border-radius:50%;font-weight:700;line-height:1}
+.qs-sec-end{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 4px;opacity:.5}
+.qs-sec-end i{width:4px;height:4px;transform:rotate(45deg);background:var(--qs-gold)}
+.qs-sec-end .ln{width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,185,120,.6),transparent)}
+
+.qs-foot{margin:22px 18px 8px;padding:14px;border-radius:16px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(217,185,120,.18);font-size:.66em;line-height:1.95;color:rgba(201,191,166,.9)}
+.qs-foot b{color:#F0DCAE}
+.qs-actions{display:flex;gap:10px;margin:14px 18px 6px}
+.qs-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;border-radius:14px;
+  font-size:.8em;font-weight:700;border:1px solid rgba(217,185,120,.35);color:#F0DCAE;background:rgba(217,185,120,.08)}
+.qs-btn.gold{background:linear-gradient(180deg,#F0DCAE,#D9B978);color:#0A2A20;border-color:transparent}
+.qs-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+.qs-nav{display:flex;gap:10px;margin:12px 18px 26px}
+.qs-nav a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:13px;
+  font-size:.72em;border:1px solid rgba(217,185,120,.22);color:rgba(233,223,198,.9);background:rgba(255,255,255,.03)}
+.qs-nav a svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2}
+.qs-empty{padding:40px 20px;text-align:center;color:rgba(201,191,166,.8);font-size:.8em}
+
+@keyframes qsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes qsCard{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .qs-hero-in,.qs-card,.qs-sec{animation:none!important}
+  .qs-card .qs-bg{transition:none}
+}
