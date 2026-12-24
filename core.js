@@ -107,7 +107,7 @@ window.addEventListener('hashchange',A.render);
 
 A.navBar = function(cur){
   var tabs=[['home','الرئيسية','home'],['library','المكتبة','book'],['tasbih','المسبحة','counter'],['search','البحث','search'],['fav','المفضلة','bookmark'],['rem','التذكيرات','bell'],['prog','إنجازاتي','chart'],['set','الإعدادات','gear']];
-  var map={home:'home',library:'library',cat:'library',sec:'library',ch:'library',d:'library',audios:'library',ruqya:'library',jibal:'library',jcat:'library',jitem:'library',qisas:'library',qstory:'library',tasbih:'tasbih',search:'search',fav:'fav',rem:'rem',prog:'prog',set:'set'};
+  var map={home:'home',guide:'home',library:'library',cat:'library',sec:'library',ch:'library',d:'library',audios:'library',ruqya:'library',jibal:'library',jcat:'library',jitem:'library',qisas:'library',qstory:'library',tasbih:'tasbih',search:'search',fav:'fav',rem:'rem',prog:'prog',set:'set'};
   var act=map[cur]||'home';
   return tabs.map(function(t){
     return '<button class="tab '+(act===t[0]?'on':'')+'" data-go="'+t[0]+'">'+ico(t[2])+'<span>'+t[1]+'</span></button>';

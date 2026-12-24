@@ -28,6 +28,9 @@ A.ROUTES.home = function(){
      '<div class="moon">'+ico('moon')+'</div></div>'+
      '<button class="searchcard" data-go="search"><span class="ic">'+ico('search')+'</span><span style="flex:1"><b>ماذا تريد أن تذكّر؟</b><span>احكِ لي شعورك أو حالتك…</span></span></button>'+
    '</section>'+
+   '<div class="wrap" style="margin-top:12px"><div class="card" style="overflow:hidden;border-color:var(--gold-2)">'+
+     '<button class="row" data-go="guide"><span class="ic" style="background:var(--gold-3);border-color:var(--gold-2)">'+ico('eye')+'</span><span class="tx"><b>أقسام التطبيق</b><span>كل اللي في التطبيق مشروح في سطر واحد</span></span><span class="go">'+ico('chevron')+'</span></button>'+
+   '</div></div>'+
    banner+
    (A.qsEntry?A.qsEntry():'')+
    '<div class="wrap" style="margin-top:12px"><div class="card" style="overflow:hidden">'+

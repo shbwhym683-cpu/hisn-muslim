@@ -47,6 +47,11 @@ h1,h2,h3,p{margin:0}
 .mark.logo .lg-f{background:var(--logo-ink);-webkit-mask-image:url(logo-figure.png);mask-image:url(logo-figure.png)}
 .mark.logo .lg-c{background:var(--logo-gold);-webkit-mask-image:url(logo-crescent.png);mask-image:url(logo-crescent.png)}
 .about-logo{display:block;width:64px;height:64px;margin:2px auto 12px;border-radius:16px}
+/* دليل التطبيق: الوصف بيتلفّ على سطرين بدل ما يتقص */
+.guide .row{align-items:flex-start;padding:14px}
+.guide .row .ic{margin-top:1px}
+.guide .row .tx b{white-space:normal;font-size:.86em}
+.guide .row .tx span{white-space:normal;line-height:1.75;margin-top:3px}
 .brand h1{font-size:1.06em;font-weight:700;letter-spacing:.2px;line-height:1.25}
 .brand .tag{font-size:.66em;color:var(--muted);font-weight:500;margin-top:1px}
 .iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--emerald);border:1px solid var(--line);background:var(--paper)}

@@ -53,6 +53,54 @@ A.ROUTES.prog = function(){
   };
 };
 
+/* ==========================================================================
+   دليل التطبيق — كل قسم وشرحه في سطر
+   الهدف: أي حد بيفتح التطبيق لأول مرة يعرف فيه إيه من غير ما يدور.
+   ========================================================================== */
+A.ROUTES.guide = function(){
+  var ico=A.ico, ar=A.ar;
+  var nCh=(A.CH||[]).length, nIt=(A.ALL||[]).length;
+  var jb=(window.JIBAL&&window.JIBAL.items)?window.JIBAL.items.length:0;
+  var qs=(window.QISAS&&window.QISAS.meta)?window.QISAS.meta:null;
+  var nAu=(window.HISN_AUDIO&&window.HISN_AUDIO.ch)?Object.keys(window.HISN_AUDIO.ch).length:0;
+
+  function r(go,icon,title,desc){
+    return '<button class="row" data-go="'+go+'"><span class="ic">'+ico(icon)+'</span>'+
+      '<span class="tx"><b>'+A.esc(title)+'</b><span>'+A.esc(desc)+'</span></span>'+
+      '<span class="go">'+ico('chevron')+'</span></button>';
+  }
+  function grp(title,rows){
+    return '<div class="sec-title"><span>'+A.esc(title)+'</span><span class="ln"></span></div>'+
+      '<div class="wrap"><div class="card guide" style="overflow:hidden">'+rows+'</div></div>';
+  }
+
+  var html =
+    '<div class="wrap" style="margin-top:8px"><div class="card" style="padding:14px;border-color:var(--gold-2)">'+
+      '<b style="display:block;font-size:.86em">كل حاجة في التطبيق هنا</b>'+
+      '<span style="display:block;margin-top:6px;font-size:.72em;line-height:1.9;color:var(--ink-2)">كل قسم وتحته سطر بيقول هو فيه إيه. اضغط أي سطر يفتحه على طول. والتطبيق كله شغال بدون إنترنت بعد أول تحميل.</span>'+
+    '</div></div>'+
+    grp('الأذكار',
+      r('library','book','مكتبة الأذكار', ar(nCh)+' باب و'+ar(nIt)+' ذكر من حصن المسلم')+
+      r('search','search','البحث','اكتب حالتك أو كلمة، وهات الذكر المناسب')+
+      r('fav','bookmark','المفضلة','الأذكار اللي بتحبها محفوظة في مكان واحد')+
+      r('tasbih','counter','المسبحة','عدّ التسبيح بهدف يومي، ومحفوظ لك'))+
+    grp('القرآن والقصص',
+      r('qisas','people','قصص الأنبياء',(qs?ar(qs.count)+' نبي و'+ar(qs.ayahTotal)+' آية':'قصص الأنبياء')+' بالرسم العثماني')+
+      r('ruqya','shield','الرقية الشرعية','آيات وأدعية الرقية بصوت قارئ، جاهزة للسمع')+
+      r('jibal','star','جبال الحسنات',(jb?ar(jb)+' ذكر وحديث':'أذكار وأحاديث')+' بأجورها الثابتة في الصحيح'))+
+    grp('الصوت',
+      r('audios','headphones','المكتبة الصوتية',(nAu?ar(nAu)+' باب':'كل الأبواب')+' تسمعها أو تنزّلها على جهازك'))+
+    grp('متابعتك',
+      r('rem','bell','التذكيرات','نبهني على أذكار الصباح والمساء والنوم في وقتها')+
+      r('prog','chart','إنجازاتي','وردك اليومي، السلسلة، وتقدمك في الأقسام'))+
+    grp('التطبيق',
+      r('themes','spark','المظهر والثيمات','أربع ثيمات: زمردي، رملي، ياقوتي، ليلي')+
+      r('set','gear','الإعدادات','حجم الخط، التثبيت على الشاشة، والصوت'))+
+    '<div class="footnote">الإصدار ١٫٠ — يعمل بدون إنترنت بعد أول تحميل.</div>';
+
+  return { top:A.topPage('أقسام التطبيق','كل قسم وشرحه في سطر'), html:html };
+};
+
 A.ROUTES.set = function(){
   var S=A.S, ico=A.ico, ar=A.ar;
   var sc=[0.9,1,1.15,1.3].map(function(v){ return '<button class="'+(Math.abs(S.scale-v)<0.01?'on':'')+'" data-act="scale" data-v="'+v+'">'+ar(Math.round(v*100))+'٪</button>'; }).join('');
