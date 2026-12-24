@@ -1,5 +1,5 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v39';
+var CACHE = 'hisn-v40';
 var ASSETS = [
   './',
   'index.html',
@@ -47,7 +47,10 @@ var ASSETS = [
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
+  'maskable-512.png',
   'apple-touch-icon.png',
+  'favicon-32.png',
+  'favicon-16.png',
   'dev-avatar.png',
   'cairo.ttf',
   'amiri.ttf',
