@@ -51,7 +51,7 @@ var ico = A.ico;
 
 /* ---------- store ---------- */
 var KEY='hisn.v1';
-var DEF={fav:[],done:{},cnt:{},theme:'day',scale:1,vib:true,notif:false,
+var DEF={fav:[],done:{},cnt:{},theme:'emerald',scale:1,vib:true,notif:false,
  rem:[{id:'r1',t:'06:30',title:'أذكار الصباح',c:27,on:true},
       {id:'r2',t:'17:30',title:'أذكار المساء',c:133,on:true},
       {id:'r3',t:'22:30',title:'أذكار النوم',c:28,on:true}],
@@ -94,7 +94,7 @@ A.render = function(){
   document.getElementById('topbar').innerHTML=out.top||'';
   document.getElementById('view').innerHTML=out.html||'';
   document.getElementById('tabbar').innerHTML=A.navBar(r.name);
-  document.documentElement.setAttribute('data-theme',A.S.theme==='night'?'night':'day');
+  document.documentElement.setAttribute('data-theme',(A.themeOf?A.themeOf():(A.S.theme||'emerald')));
   document.documentElement.style.setProperty('--fs',String(A.S.scale));
   window.scrollTo(0,0);
   try{ document.dispatchEvent(new CustomEvent('hisn:rendered',{detail:{route:r.name}})); }catch(e){}

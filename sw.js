@@ -1,9 +1,11 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v38';
+var CACHE = 'hisn-v39';
 var ASSETS = [
   './',
   'index.html',
   'app.css',
+  'theme.css',
+  'theme.js',
   'core.js',
   'home.js',
   'views.js',
