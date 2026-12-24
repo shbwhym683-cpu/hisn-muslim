@@ -47,6 +47,10 @@ A.ICON = {
  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'
 };
 A.ico = function(n,cls){ return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(A.ICON[n]||A.ICON.spark)+'</svg>'; };
+
+/* شعار التطبيق الداخلي: شخص بلا وش رافع إيديه بالدعاء + هلال.
+   الشكل والألوان من theme.css (--logo-*) فهو بيتلوّن مع الثيم. */
+A.logoMark = function(cls){ return '<span class="mark logo'+(cls?' '+cls:'')+'" aria-hidden="true"><i class="lg-f"></i><i class="lg-c"></i></span>'; };
 var ico = A.ico;
 
 /* ---------- store ---------- */
@@ -110,7 +114,7 @@ A.navBar = function(cur){
   }).join('');
 };
 A.topHome = function(){
-  return '<div class="brand"><span class="mark logo"><img src="logo-160.png" alt="" width="40" height="40" decoding="async"></span><div><h1>حصن المسلم</h1><div class="tag">رفيقك اليومي للذكر والدعاء</div></div></div>'+
+  return '<div class="brand">'+A.logoMark()+'<div><h1>حصن المسلم</h1><div class="tag">رفيقك اليومي للذكر والدعاء</div></div></div>'+
    '<button class="iconbtn" data-go="rem" aria-label="التذكيرات">'+ico('bell')+'</button>'+
    '<button class="iconbtn" data-go="set" aria-label="الإعدادات">'+ico('gear')+'</button>';
 };

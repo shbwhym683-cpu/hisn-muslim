@@ -459,3 +459,25 @@ html.th-fade *::after{
 @media (prefers-reduced-motion:reduce){
   html.th-fade *,html.th-fade *::before,html.th-fade *::after{transition:none!important}
 }
+
+/* ==========================================================================
+   شعار التطبيق الداخلي (الشخص اللي بيدعي) — بيتلوّن مع الثيم.
+   لوحة الشعار ولون الشكل ولون الهلال من التوكنز دي،
+   والشكل نفسه (logo-figure.png / logo-crescent.png) ثابت كـmask.
+   ========================================================================== */
+html[data-theme="emerald"]{
+  --logo-plate-1:#0B3B2E; --logo-plate-2:#1A6149;
+  --logo-ink:#FBF3DF; --logo-gold:#EBCB8A;
+}
+html[data-theme="sand"]{
+  --logo-plate-1:#6E4F36; --logo-plate-2:#8A6544;
+  --logo-ink:#FFF7EA; --logo-gold:#F2D8A4;
+}
+html[data-theme="sapphire"]{
+  --logo-plate-1:#12294A; --logo-plate-2:#1B3B66;
+  --logo-ink:#F2F6FD; --logo-gold:#D9BC7C;
+}
+html[data-theme="night"]{
+  --logo-plate-1:#16261F; --logo-plate-2:#24402F;
+  --logo-ink:#F3EDDD; --logo-gold:#EBCB8A;
+}

@@ -73,7 +73,7 @@ A.ROUTES.set = function(){
     '<div class="fontdemo">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>'+
     '<div class="sec-title"><span>عن التطبيق</span><span class="ln"></span></div>'+
     '<div class="wrap"><div class="card" style="padding:14px;font-size:.74em;line-height:2;color:var(--ink-2)">'+
-      '<img class="about-logo" src="logo-160.png" alt="حصن المسلم" width="64" height="64" decoding="async">'+
+      A.logoMark('about-logo')+
       '<b>حصن المسلم</b> — رفيقك اليومي للذكر والدعاء.<br>'+
       'النصوص والتخريج: كتاب «حصن المسلم من أذكار الكتاب والسنة» للشيخ سعيد بن علي بن وهف القحطاني.<br>'+
       'المصدر الرقمي: OpenDua (opendua.org) برخصة CC BY 4.0، مع حواشي الكتاب في التخريج.<br>'+
