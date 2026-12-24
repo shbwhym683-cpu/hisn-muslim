@@ -110,7 +110,7 @@ A.navBar = function(cur){
   }).join('');
 };
 A.topHome = function(){
-  return '<div class="brand"><span class="mark">'+ico('spark')+'</span><div><h1>حصن المسلم</h1><div class="tag">رفيقك اليومي للذكر والدعاء</div></div></div>'+
+  return '<div class="brand"><span class="mark logo"><img src="logo-160.png" alt="" width="40" height="40" decoding="async"></span><div><h1>حصن المسلم</h1><div class="tag">رفيقك اليومي للذكر والدعاء</div></div></div>'+
    '<button class="iconbtn" data-go="rem" aria-label="التذكيرات">'+ico('bell')+'</button>'+
    '<button class="iconbtn" data-go="set" aria-label="الإعدادات">'+ico('gear')+'</button>';
 };

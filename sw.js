@@ -1,5 +1,5 @@
 /* حصن المسلم — service worker: offline first */
-var CACHE = 'hisn-v40';
+var CACHE = 'hisn-v41';
 var ASSETS = [
   './',
   'index.html',
@@ -45,6 +45,7 @@ var ASSETS = [
   'qisas/levant.svg',
   'qisas/madinah.svg',
   'manifest.webmanifest',
+  'logo-160.png',
   'icon-192.png',
   'icon-512.png',
   'maskable-512.png',
