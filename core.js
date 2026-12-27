@@ -75,7 +75,34 @@ A.esc = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
 A.body = function(t){ return A.esc(t).replace(/﴿([^﴾]*)﴾/g,'<span class="q">﴿$1﴾</span>'); };
 A.idOf = function(it){ return it.c+':'+it.i; };
 A.chapDone = function(c){ var n=0; c.items.forEach(function(it){ if(A.S.done[A.idOf(it)]) n++; }); return n; };
-A.totalDone = function(){ var n=0; for(var k in A.S.done){ if(A.S.done[k]) n++; } return n; };
+/* العدّاد الكلي (كل الأيام) وشارات الإنجاز — مش بيتأثروا بتجديد اليوم */
+A.totalDone = function(){ return A.S.allDone||0; };
+A.chapDoneAll = function(){ var n=0; for(var k in A.S.chapAll){ if(A.S.chapAll[k]) n++; } return n; };
+/* بيتنادى لما ذكر يتعلّم «تمّ الذكر»: بيزوّد العدّاد الكلي وبيسجّل الباب لو كمل */
+A.countDone = function(id){
+  A.S.allDone=(A.S.allDone||0)+1;
+  var cid=+String(id).split(':')[0], c=A.BY[cid];
+  if(c && c.items.length && A.chapDone(c)===c.items.length) A.S.chapAll[c.id]=true;
+};
+
+/* ---------- التجديد اليومي ----------
+   حالة «تمّ الذكر» والعدّاد بتخص اليوم الحالي بس. أول ما تاريخ الجهاز (محلي)
+   يتغيّر، done وcnt بيرجعوا صفر لوحدهم أول ما التطبيق يرسم أو يرجع للشاشة.
+   الإحصائيات (stats) والعدّاد الكلي (allDone) والشارات بتفضل زي ما هي. */
+A.S.chapAll = A.S.chapAll || {};
+if(typeof A.S.allDone!=='number'){
+  var _nd=0;
+  for(var _k in A.S.done){ if(A.S.done[_k]) _nd++; }
+  A.S.allDone=_nd;
+  A.CH.forEach(function(c){ if(c.items.length && A.chapDone(c)===c.items.length) A.S.chapAll[c.id]=true; });
+}
+A.rollDay = function(){
+  var k=A.tk();
+  if(A.S.day===k) return false;
+  A.S.day=k; A.S.done={}; A.S.cnt={}; A.save();
+  return true;
+};
+A.rollDay();
 A.favHas = function(it){ return A.S.fav.indexOf(A.idOf(it))>-1; };
 A.toast = function(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('show'); },1900); };
 A.vibrate = function(ms){ if(A.S.vib && navigator.vibrate){ try{ navigator.vibrate(ms||12); }catch(e){} } };
@@ -92,6 +119,7 @@ A.parse = function(){ var h=location.hash.replace(/^#\/?/,''); var p=h?h.split('
 A.go = function(h){ if(('#'+h)===location.hash){ A.render(); } else { location.hash=h; } };
 A.back = function(){ if(history.length>1) history.back(); else A.go('home'); };
 A.render = function(){
+  A.rollDay();               /* يوم جديد = حالة جديدة */
   var r=A.parse(); var fn=A.ROUTES[r.name]||A.ROUTES.home;
   var out=fn?fn(r.args):null;
   if(!out){ A.go('home'); return; }
@@ -104,6 +132,9 @@ A.render = function(){
   try{ document.dispatchEvent(new CustomEvent('hisn:rendered',{detail:{route:r.name}})); }catch(e){}
 };
 window.addEventListener('hashchange',A.render);
+/* التطبيق فاتح والتاريخ اتغيّر (نص الليل أو رجوع من الخلفية): يتجدّد لوحده */
+document.addEventListener('visibilitychange',function(){ if(!document.hidden && A.rollDay()) A.render(); });
+setInterval(function(){ if(A.rollDay()) A.render(); },60000);
 
 A.navBar = function(cur){
   var tabs=[['home','الرئيسية','home'],['library','المكتبة','book'],['tasbih','المسبحة','counter'],['search','البحث','search'],['fav','المفضلة','bookmark'],['rem','التذكيرات','bell'],['prog','إنجازاتي','chart'],['set','الإعدادات','gear']];

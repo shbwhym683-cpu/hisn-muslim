@@ -34,7 +34,7 @@ A.ROUTES.prog = function(){
     var h=Math.max(4,Math.round(x.v/max*100));
     return '<div class="b"><i style="height:'+h+'%"></i><span>'+x.lab+'</span></div>';
   }).join('');
-  var doneCh=A.CH.filter(function(c){ return A.chapDone(c)===c.items.length&&c.items.length>0; }).length;
+  var doneCh=A.chapDoneAll();
   var badges=[
     {t:'أول ذكر',ok:A.totalDone()>0},{t:'١٠ أذكار',ok:A.totalDone()>=10},{t:'١٠٠ ذكر',ok:A.totalDone()>=100},
     {t:'٧ أيام',ok:A.streak()>=7},{t:'١٠٠٠ تسبيحة',ok:(A.S.tas.total||0)>=1000},{t:'باب كامل',ok:doneCh>0}
@@ -230,7 +230,7 @@ document.addEventListener('click',function(e){
   if(act==='reset1'){ S.cnt[id]=0; S.done[id]=false; A.save(); A.render(); A.toast('تم تصفير العداد'); return; }
   if(act==='done'){
     S.done[id]=!S.done[id];
-    if(S.done[id]){ var td=A.today(); td.d=(td.d||0)+1; }
+    if(S.done[id]){ var td=A.today(); td.d=(td.d||0)+1; A.countDone(id); }
     A.save(); A.render(); A.toast(S.done[id]?'تمّ الذكر ✓':'أُلغي الإتمام'); return;
   }
   if(act==='tas-tap'){ A.tasTap(); return; }
@@ -306,7 +306,7 @@ A.tapCount = function(id){
   if(el) el.textContent=A.ar(S.cnt[id]);
   if(bar) bar.style.width=Math.min(100,Math.round(S.cnt[id]/target*100))+'%';
   if(S.cnt[id]>=target && !S.done[id]){
-    S.done[id]=true; var td=A.today(); td.d=(td.d||0)+1; A.vibrate([20,40,20]);
+    S.done[id]=true; var td=A.today(); td.d=(td.d||0)+1; A.countDone(id); A.vibrate([20,40,20]);
     A.toast('تمّ الذكر ✓');
     setTimeout(function(){ A.render(); },450);
   }
