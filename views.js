@@ -65,22 +65,39 @@ A.ROUTES.d = function(args){
   var isFav=A.favHas(it), isDone=!!A.S.done[id];
   var prev=i>0?i-1:null, next=i<c.items.length-1?i+1:null;
   var dots=c.items.map(function(_,k){ return '<i class="'+(k===i?'on':'')+(A.S.done[c.id+':'+k]?' done':'')+'"></i>'; }).join('');
-  return {top:A.topPage(c.title,A.ar(i+1)+' من '+A.ar(c.items.length)), html:
-    '<div class="dots">'+dots+'</div>'+
-    '<div class="wrap"><article class="dhikr"><span class="num">'+A.ar(i+1)+'</span>'+
-      '<div class="body">'+A.body(it.t)+'</div>'+
-      '<div class="rule"></div>'+
-      '<div class="src">المصدر: '+A.srcLine(it)+'</div>'+
-      (itemNote?'<div class="src" style="color:var(--muted);margin-top:4px">الصوت: '+A.esc(itemNote)+'، فمفيش استماع منفرد للذكر ده.</div>':'')+
-      (it.note?'<div class="src" style="color:var(--gold);margin-top:4px">هذا إرشاد من الباب وليس نص ذكر.</div>':'')+
-      '<div class="tools">'+
+  var toolsHtml='<div class="tools">'+
         (itemNote?'':itemTools)+
         (itemNote||!(A.AU&&A.AU.hasAudio&&A.AU.hasAudio(rec,c.id)&&(c.items.length>1||!itemTools))?'':'<button class="tool" data-act="au-play" data-rec="'+rec+'" data-ch="'+c.id+'">'+A.ico('play')+'<span>'+(c.items.length>1?'سماع الباب':'استماع')+'</span></button>')+
         '<button class="tool '+(isFav?'on':'')+'" data-act="fav" data-id="'+id+'">'+A.ico('bookmark')+'<span>'+(isFav?'محفوظ':'حفظ')+'</span></button>'+
         '<button class="tool" data-act="copy" data-id="'+id+'">'+A.ico('copy')+'<span>نسخ</span></button>'+
         '<button class="tool" data-act="share" data-id="'+id+'">'+A.ico('share')+'<span>مشاركة</span></button>'+
-      '</div>'+
-    '</article></div>'+
+      '</div>';
+  var metaHtml='<div class="rule"></div>'+
+      '<div class="src">المصدر: '+A.srcLine(it)+'</div>'+
+      (itemNote?'<div class="src" style="color:var(--muted);margin-top:4px">الصوت: '+A.esc(itemNote)+'، فمفيش استماع منفرد للذكر ده.</div>':'')+
+      (it.note?'<div class="src" style="color:var(--gold);margin-top:4px">هذا إرشاد من الباب وليس نص ذكر.</div>':'')+
+      toolsHtml;
+  /* الذكر اللي فيه أكتر من سورة (السور الثلاث): كارت لكل سورة وترقيم آيات
+     بيبدأ من جديد في كل سورة. النص جاي جاهز مقسّم من split.js زي ما هو. */
+  var cardHtml;
+  if(it.q && it.q.length){
+    cardHtml=it.q.map(function(su,k){
+      var verses=su.v.map(function(v,n){
+        return '<span class="q">'+A.esc(v)+'</span><span class="vnum">'+A.ar(n+1)+'</span>';
+      }).join(' ');
+      return '<article class="dhikr qsurah">'+(k===0?'<span class="num">'+A.ar(i+1)+'</span>':'')+
+        '<div class="qname">'+A.esc(su.name)+'</div>'+
+        '<div class="body"><span class="basm">'+A.esc(it.b)+'</span> '+verses+'</div>'+
+      '</article>';
+    }).join('')+'<div class="qmeta">'+metaHtml+'</div>';
+  }else{
+    cardHtml='<article class="dhikr"><span class="num">'+A.ar(i+1)+'</span>'+
+      '<div class="body">'+A.body(it.t)+'</div>'+metaHtml+
+    '</article>';
+  }
+  return {top:A.topPage(c.title,A.ar(i+1)+' من '+A.ar(c.items.length)), html:
+    '<div class="dots">'+dots+'</div>'+
+    '<div class="wrap">'+cardHtml+'</div>'+
     '<div class="counter" id="counterBox" data-act="tap" data-id="'+id+'">'+
       '<div class="big" id="cntv">'+A.ar(cnt)+'</div>'+
       '<div class="of">من '+A.ar(target)+' — اضغط للتسبيح</div>'+

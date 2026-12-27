@@ -416,3 +416,19 @@ body.upd-on #app{padding-top:var(--upd-h,56px)}
 body.upd-on .topbar{top:var(--upd-h,56px)}
 body.upd-on.inst-on #app{padding-top:calc(var(--inst-h,64px) + var(--upd-h,56px))}
 body.upd-on.inst-on .topbar{top:calc(var(--inst-h,64px) + var(--upd-h,56px))}
+
+
+/* ---------- السور الثلاث (الإخلاص · الفلق · الناس): كارت لكل سورة + ترقيم الآيات ---------- */
+.qsurah+.qsurah{margin-top:12px}
+.qsurah .qname{display:flex;align-items:center;gap:8px;font-size:.7em;font-weight:700;color:var(--gold);letter-spacing:.2px;margin-bottom:10px}
+.qsurah .qname::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.qsurah .body{text-align:justify}
+.qsurah .basm{color:var(--ink-2)}
+.vnum{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;padding:0 .3em;margin:0 .2em;
+  border-radius:999px;border:1px solid var(--gold-2);background:var(--badge-bg);color:var(--badge-ink);
+  font-family:CairoX,sans-serif;font-size:.5em;font-weight:700;line-height:1;vertical-align:middle}
+.qmeta{padding:0 2px}
+.qmeta .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:16px 0 10px}
+.qmeta .src{font-size:.68em;color:var(--muted);line-height:1.7}
+.qmeta .src b{color:var(--gold);font-weight:700}
+.qmeta .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}

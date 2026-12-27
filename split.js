@@ -58,4 +58,35 @@
       if(p > -1 && b.chapters.indexOf(133) === -1) b.chapters.splice(p+1, 0, 133);
     });
   });
+  /* ------------------------------------------------------------------
+     السور الثلاث (الإخلاص · الفلق · الناس) كانت في كارت واحد؛ بقت كارت
+     لكل سورة، وترقيم الآيات بيبدأ من جديد في كل سورة.
+     النص القرآني نفسه مش بيتغيّر ولا حرف: بنقسّم نفس السلسلة اللي جاية من
+     data.js على البسملة، وبعدين على علامة «*» اللي بين الآيات — يعني كل آية
+     هي نفس الجزء اللي في المصدر بالحرف، والتقسيم بس للعرض.
+     ------------------------------------------------------------------ */
+  var SURAH_NAMES = ['سورة الإخلاص','سورة الفلق','سورة الناس'];
+  var BASM = 'بسم الله الرحمن الرحيم';
+
+  function splitSurahs(items){
+    if(!items) return;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(!it || it.q || !it.t) continue;
+      var chunks = it.t.split(BASM);
+      if(chunks.length !== 4) continue;          /* لازم ٣ بسملات = ٣ سور */
+      var q=[], ok=true;
+      for(var k=1;k<4;k++){
+        var p = chunks[k].trim().replace(/^﴿/,'').replace(/﴾\.?$/,'').trim();
+        var v = p.split('*').map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+        if(!v.length){ ok=false; break; }
+        q.push({name:SURAH_NAMES[k-1], v:v});
+      }
+      if(!ok) continue;
+      if(q[0].v.length!==4 || q[1].v.length!==5 || q[2].v.length!==6) continue;  /* الإخلاص ٤ · الفلق ٥ · الناس ٦ */
+      it.q=q; it.b=BASM;
+    }
+  }
+  splitSurahs(morning.items);
+  splitSurahs(eveItems);
 })();
