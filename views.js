@@ -87,7 +87,7 @@ A.ROUTES.d = function(args){
       }).join(' ');
       return '<article class="dhikr qsurah">'+(k===0?'<span class="num">'+A.ar(i+1)+'</span>':'')+
         '<div class="qname">'+A.esc(su.name)+'</div>'+
-        '<div class="body"><span class="basm">'+A.esc(it.b)+'</span> '+verses+'</div>'+
+        '<div class="body"><div class="basm">'+A.esc(it.b)+'</div>'+verses+'</div>'+
       '</article>';
     }).join('')+'<div class="qmeta">'+metaHtml+'</div>';
   }else{

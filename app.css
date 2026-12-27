@@ -423,7 +423,7 @@ body.upd-on.inst-on .topbar{top:calc(var(--inst-h,64px) + var(--upd-h,56px))}
 .qsurah .qname{display:flex;align-items:center;gap:8px;font-size:.7em;font-weight:700;color:var(--gold);letter-spacing:.2px;margin-bottom:10px}
 .qsurah .qname::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .qsurah .body{text-align:justify}
-.qsurah .basm{color:var(--ink-2)}
+.qsurah .basm{display:block;text-align:center;color:var(--ink-2);margin:0 0 10px;line-height:1.9}
 .vnum{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;padding:0 .3em;margin:0 .2em;
   border-radius:999px;border:1px solid var(--gold-2);background:var(--badge-bg);color:var(--badge-ink);
   font-family:CairoX,sans-serif;font-size:.5em;font-weight:700;line-height:1;vertical-align:middle}
